@@ -1,0 +1,9 @@
+{
+  "caption": "How much structural occupancy does a condition realise?",
+  "metric": "Median conditional occupancy as a percentage of structural occupancy",
+  "source": "Author manuscript, abstract p. 2 and §5. Reference conditions on the two reported benchmarks.",
+  "observations": [
+    { "dataset": "MPI3D", "percent": 0.68 },
+    { "dataset": "Fashion-MNIST", "percent": 7.82 }
+  ]
+}

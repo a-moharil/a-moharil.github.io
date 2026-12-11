@@ -1,0 +1,728 @@
+[
+  {
+    "slug": "temporal-geometry",
+    "domain": "neural",
+    "label": "Temporal geometry",
+    "title": "Temporal Geometry of Deep Networks: Hyperbolic Representations of Training Dynamics for Intrinsic Explainability",
+    "year": "2026",
+    "status": "Conference paper",
+    "authors": "Ambarish Moharil",
+    "question": "What can a sequence of training checkpoints reveal that a single trained network conceals?",
+    "sections": [
+      [
+        "What a checkpoint records",
+        "A checkpoint saves the network’s parameters at one moment in training. I turn each checkpoint into a graph. A connection becomes an edge carrying its signed weight. A sequence of these graphs shows how the weights change.\n\nA hidden neuron has no fixed identity in this description. We can exchange two hidden neurons, adjust the next layer accordingly, and get the same network function. A distance between neurons should respect that freedom."
+      ],
+      [
+        "How the graph preserves those identities",
+        "The graph records the layer and type of each node. It identifies bias nodes separately. For each node I include standardised measures of signed and absolute connection strength.\n\nIf we relabel hidden neurons, their representations move with them. Inputs and outputs retain their identities. The model also distinguishes the current checkpoint from earlier checkpoints. Its representation is invariant to the order in which the group of past checkpoints is presented."
+      ],
+      [
+        "How distances are learned",
+        "I place the nodes in a Poincaré ball, a model of hyperbolic space. An attention mechanism combines information from neighbouring nodes. A recurrent update changes the attention kernels as training proceeds.\n\nA decoder uses the distance between two nodes to model the magnitude of their connecting weight. It models the sign separately. Optimisation within the ball then refines the node positions. Figure 2 displays a two-dimensional projection of the ten-dimensional embedding."
+      ],
+      [
+        "Can the training trace identify an image?",
+        "For this test, a multilayer perceptron (MLP) is trained to represent a single image. A separate classifier receives the network’s checkpoints. Its task is to identify the image class without seeing the pixels.\n\nThe split is by image. With checkpoint information pooled across the trace, held-out accuracy reached 95.60 ± 0.18% on MNIST and 80.72 ± 0.29% on Fashion-MNIST. The uncertainties are standard errors. Table 1 gives the comparison."
+      ],
+      [
+        "What information survives?",
+        "A second task asked how well the representation could rank networks by generalisation performance. The reported rank correlation, Kendall’s τ, was 0.846 ± 0.004.\n\nThe representation captures relationships across the network while losing some fine detail in the weight tensors. The MLP tests show that enough information survives for these prediction tasks. Transfer to another architecture still needs a construction and a test of its own."
+      ],
+      [
+        "How this relates to the other studies",
+        "The weight-space study looks at one array at different scales. Here I follow a network through time. The later path-flow study follows a different object: a complete route from input to output."
+      ]
+    ],
+    "links": [
+      [
+        "ICLR 2026 proceedings and supplement",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/86d70cc74581ba2d110f57526ebf2473-Abstract-Conference.html"
+      ],
+      [
+        "Read the conference paper",
+        "https://openreview.net/pdf/367778e9c3d6c3c10b58d40d06933c727ff44f5f.pdf"
+      ]
+    ],
+    "related": [
+      "weight-spaces",
+      "path-flow"
+    ],
+    "source": "ICLR 2026 proceedings and supplement",
+    "maturity": "Published"
+  },
+  {
+    "slug": "weight-spaces",
+    "domain": "neural",
+    "label": "Weight spaces",
+    "title": "Recursive Self-Similarity in Deep Weight Spaces of Neural Architectures: A Fractal and Coarse Geometry Perspective",
+    "year": "2025",
+    "status": "Workshop paper",
+    "authors": "Ambarish Moharil, Indika Kumara, Damian Andrew Tamburri, Majid Mohammadi and Willem-Jan van den Heuvel",
+    "question": "What structure in a layer survives a change in the scale at which its weights are examined?",
+    "sections": [
+      [
+        "Looking at a weight array at different scales",
+        "We divide the grid of positions in a weight array into boxes. We repeat the count at successive integer scales to see how the result changes with resolution. The paper also examines how this construction behaves when equivalent network parameters are relabelled."
+      ],
+      [
+        "Why the edges of the grid matter",
+        "The integer index k counts recursive dilations by a factor λ. For a two-dimensional grid that tiles exactly, the box count grows as λ²ᵏ.\n\nA real layer need not divide evenly into the chosen blocks. The leftover boundary cells affect the count. They can therefore change the slope we estimate from a finite range of log scales."
+      ],
+      [
+        "Reading a layer estimate",
+        "We examined ResNet-18, VGG-16 and a custom convolutional network on CIFAR-10. Figure 1 compares fully connected layers across architectures. It also compares convolutional layers within ResNet-18.\n\nFor the ResNet classifier, the estimate is about 2.00 at λ = 5 and 2.18 at λ = 7. Both describe the same layer. To interpret either number, a reader needs the scale range and the rule used to divide the grid.\n\nThese measurements describe the indexed weight arrays at the scales examined. A different estimate alone establishes no change in the function computed by the network. Other architectures need measurements of their own."
+      ]
+    ],
+    "links": [
+      [
+        "ICLR 2025 Weight Space Learning workshop programme",
+        "https://weight-space-learning.github.io/papers"
+      ],
+      [
+        "Paper and figures · arXiv",
+        "https://arxiv.org/abs/2503.14298"
+      ]
+    ],
+    "related": [
+      "scale-diagnostics",
+      "temporal-geometry"
+    ],
+    "source": "ICLR 2025 Weight Space Learning workshop programme",
+    "maturity": "Published"
+  },
+  {
+    "slug": "path-flow",
+    "domain": "neural",
+    "label": "Path measures",
+    "title": "What Organises in Path-Decomposable Neural Network Architectures: On Structural Disposition, Conditional Realisation, and Causal Attribution of Computational Responsibility",
+    "year": "",
+    "status": "Authored manuscript",
+    "authors": "Ambarish Moharil, Damian A. Tamburri and Indika Kumara",
+    "question": "When two networks reach similar prediction errors, how can we tell whether they use their possible routes differently?",
+    "sections": [
+      [
+        "Which routes are possible? · §3.1",
+        "A complete path follows connections from an input to an output. The architecture determines which paths exist.\n\nA convolutional network can use the same coefficient at many places in an image. A path identifies the particular place where it uses that coefficient."
+      ],
+      [
+        "Structural disposition · §3.2, equations 1–2",
+        "What can the weights alone tell us about these routes? For each complete path π, square its weights and multiply them together. Call the product Q(π).\n\nAdd the products across all paths to obtain Z. If Z is positive, divide each product by Z. The resulting shares, μ(π), sum to one. They give a probability distribution over paths at this parameter state. No input example is needed."
+      ],
+      [
+        "How much mass passes through an edge? · §3.3",
+        "Imagine drawing a path from that distribution. What is the probability that it uses a particular edge? We could add up the shares of every path that uses the edge. For a large network, listing those paths is impractical.\n\nOn a finite layered acyclic graph, we can calculate the same quantity in two passes. The forward pass sums products for paths leading to each node. The backward pass does the same for paths from each node to an output. Together they also give the normaliser Z.\n\nFor the edge from u to v, multiply the forward sum at u by the squared edge weight and the backward sum at v. Divide by Z. This is the edge’s marginal probability."
+      ],
+      [
+        "Why mass is conserved · §3.3, theorem 4",
+        "Draw a cut across the graph that every complete path crosses exactly once. Add the marginal probabilities of the edges in the cut. Each path contributes its share exactly once, so the sum is one."
+      ],
+      [
+        "How concentrated is the distribution? · §3.2",
+        "Two networks can have the same number of possible paths and distribute mass quite differently. We use Shannon entropy, H = −Σ μ log μ, to measure how spread out the mass is. Its exponential, exp(H), is the effective number of paths.\n\nDivide that effective count by the total number of possible paths, |Π|. The result is occupancy, η. If all paths have equal mass, occupancy is one.\n\nThe entropy deficit is log |Π| − H. It equals −log η, so the two quantities track the same concentration in different units. Whether occupancy falls during training is an empirical question."
+      ],
+      [
+        "Measuring distances at several scales · §3.4",
+        "We assign each edge a length using a specified rule based on its enrichment. Shortest paths then give distances between units. Those distances determine which units fit together in a box of a given diameter.\n\nChanging the rule for edge length can change the geometry we measure. Estimating a scaling exponent also requires a range of box sizes over which the fit is supported."
+      ],
+      [
+        "Which networks were compared? · §§3.5–4",
+        "We first explored architectures using stratified Sobol proposals. A random forest guided subsequent choices using coverage, novelty and disagreement.\n\nFor the environment comparison, we took 12 selected architectures and ran each in 24 fixed environments with two seeds. That gave 576 training trajectories per family. The matched optimiser study and the intervention benchmark use separate comparisons."
+      ],
+      [
+        "What changed during training? · §4.3",
+        "The characteristic covering scale, ξ₅₀, shrank in all 48 MLP architectures. Its median final value was 0.934 times its initial value. It also shrank in the 576-run MLP environment panel.\n\nA second quantity, the height of the crossover in the covering curve, fell in only 36 of the 48 architectures. A smaller covering scale therefore did not guarantee a lower crossover. Box-covering exponents were evaluated only over accepted finite scaling windows."
+      ],
+      [
+        "Which paths carry a particular response? · §5.1",
+        "Now fix the weights and compare two inputs, x and a reference x₀. The quantity to explain is the difference between their outputs.\n\nAt each scalar activation, use the secant between the two executions to describe its finite response. Along each path, multiply the input difference by the signed weights and these response factors. This gives a signed path amplitude. Adding the amplitudes reconstructs the output difference.\n\nTo measure how the response is distributed across paths, square the individual amplitudes and normalise them. This gives the conditional path measure. It is defined only when the total squared amplitude is positive."
+      ],
+      [
+        "How much of the structural occupancy is realised? · §5",
+        "The weights define the structural distribution. Choosing an input and a reference tells us how to reweight those paths for a particular response.\n\nOn MPI3D, median realised occupancy was 0.68% of structural occupancy. On Fashion-MNIST it was 7.82%. These are ratios to structural occupancy under the manuscript’s reference conditions."
+      ],
+      [
+        "What happens if we weaken the selected carriers? · §6",
+        "The authors attenuated selected carriers and measured the response again. They compared targets chosen by the conditional measure with structural targets and activation-matched controls. Parameters and attenuation budgets were held fixed for each comparison.\n\nWeakening realised carriers changed the response more than weakening activation-matched controls in every network tested. The comparison with structural targets depended on the activation function."
+      ],
+      [
+        "Three outcomes of an intervention · §6, Table 3",
+        "On each of two tasks, the benchmark crossed six models, three optimisers, three activation functions and three seeds.\n\nHellinger distance measures how much the distribution of path mass moves. Response displacement measures how much the network’s response changes. Task loss asks how well the network performs after the intervention. A large response change can coincide with lower loss.\n\nUnder tanh, the median realised-minus-structural response contrast reversed in the reported MLP and convolutional-network comparisons. The choice of activation therefore matters when interpreting a ranking of carriers."
+      ]
+    ],
+    "links": [],
+    "related": [
+      "temporal-geometry",
+      "pathflow-studio",
+      "optimiser-observers"
+    ],
+    "source": "Author manuscript §§3–6, Appendix C.",
+    "maturity": "Manuscript with reported experiments"
+  },
+  {
+    "slug": "scale-diagnostics",
+    "domain": "neural",
+    "label": "Scale diagnostics",
+    "title": "A Scale-Invariant Diagnostic Approach Towards Understanding Dynamics of Deep Neural Networks",
+    "year": "2024",
+    "status": "Preprint",
+    "authors": "Ambarish Moharil, Damian Tamburri, Indika Kumara, Willem-Jan Van Den Heuvel and Alireza Azarfar",
+    "question": "How might observations at several scales help characterise a network during training?",
+    "sections": [
+      [
+        "What the preprint proposes",
+        "We propose measuring fractal dimension and roughness to track network structure during training. The question is whether measurements at several scales reveal a change that one resolution would miss.\n\nThe later weight-space paper develops a specific rule for changing scale. It tests that rule on trained convolutional networks."
+      ]
+    ],
+    "links": [
+      [
+        "arXiv preprint",
+        "https://arxiv.org/abs/2407.09585"
+      ]
+    ],
+    "related": [
+      "weight-spaces"
+    ],
+    "source": "arXiv preprint",
+    "maturity": "Public preprint"
+  },
+  {
+    "slug": "automl",
+    "domain": "methods",
+    "label": "Multimodal AutoML",
+    "title": "Towards efficient AutoML: a pipeline synthesis approach leveraging pre-trained transformers for multimodal data",
+    "year": "2024",
+    "status": "Journal article",
+    "authors": "Ambarish Moharil, Joaquin Vanschoren, Prabhant Singh and Damian Tamburri",
+    "question": "How can a search reuse trained representations when a dataset contains several modalities?",
+    "sections": [
+      [
+        "Building a pipeline for several kinds of data",
+        "A single dataset can contain text, images and tabular values. Pre-trained transformers provide representations for the different kinds of input.\n\nMeta-learning guides the initial search for a pipeline. Bayesian optimisation then selects configurations to evaluate. We tested the approach on 23 multimodal datasets."
+      ],
+      [
+        "Ambarish’s contribution",
+        "The publisher credits Ambarish with developing the methodology, implementing it and carrying out the computations. Its author-contribution statement also identifies who conceived, verified and supervised the work."
+      ]
+    ],
+    "links": [
+      [
+        "Machine Learning · article, experiments and author contributions",
+        "https://doi.org/10.1007/s10994-024-06568-1"
+      ]
+    ],
+    "related": [
+      "pipeline-thesis"
+    ],
+    "source": "Machine Learning · article, experiments and author contributions",
+    "maturity": "Published"
+  },
+  {
+    "slug": "pipeline-thesis",
+    "domain": "methods",
+    "label": "Pipeline synthesis",
+    "title": "Automatic Synthesis of Machine Learning Pipelines consisting of Pre-Trained Models for Multimodal Data",
+    "year": "2023",
+    "status": "Master’s thesis",
+    "authors": "Ambarish Moharil",
+    "question": "How can pre-trained models become components of an automatically assembled multimodal pipeline?",
+    "sections": [
+      [
+        "The thesis and the journal article",
+        "The TU/e thesis studies how to assemble a multimodal machine-learning pipeline from pre-trained models. Joaquin Vanschoren supervised the work. The Mathematics and Computer Science record gives 30 August 2023 as the award date.\n\nThe related 2024 journal article investigates pipeline synthesis and has its own author list."
+      ]
+    ],
+    "links": [
+      [
+        "TU/e thesis and full text",
+        "https://research.tue.nl/en/studentTheses/automatic-synthesis-of-machine-learning-pipelines-consisting-of-p/"
+      ]
+    ],
+    "related": [
+      "automl"
+    ],
+    "source": "TU/e thesis and full text",
+    "maturity": "Awarded thesis"
+  },
+  {
+    "slug": "ambiguity",
+    "domain": "methods",
+    "label": "Intra-domain ambiguity",
+    "title": "Identification of Intra-Domain Ambiguity using Transformer-based Machine Learning",
+    "year": "2022",
+    "status": "Workshop paper",
+    "authors": "Ambarish Moharil and Arpit Sharma",
+    "question": "How can a reader detect when the same term changes meaning within one technical domain?",
+    "sections": [
+      [
+        "Comparing uses of the same word",
+        "We collect passages in which the same term appears. A transformer represents each occurrence in context. We then group similar occurrences together.\n\nA reader can inspect the neighbouring words and example sentences in each group to judge whether the term has changed meaning. The workshop paper evaluates the approach on computer-science texts and on corpora spanning several domains."
+      ]
+    ],
+    "links": [
+      [
+        "NLBSE 2022 paper record",
+        "https://conf.researchr.org/details/icse-2022/nlbse-2022-papers/1/Identification-of-Intra-Domain-Ambiguity-using-Transformer-based-Machine-Learning"
+      ]
+    ],
+    "related": [
+      "tabasco"
+    ],
+    "source": "NLBSE 2022 paper record",
+    "maturity": "Published"
+  },
+  {
+    "slug": "tabasco",
+    "domain": "methods",
+    "label": "TABASCO toolkit",
+    "title": "TABASCO: A transformer based contextualization toolkit",
+    "year": "2023",
+    "status": "Software article",
+    "authors": "Ambarish Moharil and Arpit Sharma",
+    "question": "How can someone inspecting a requirement examine the contexts in which an ambiguous noun occurs?",
+    "sections": [
+      [
+        "Inspecting a noun in context",
+        "A reader inspecting a requirement may suspect that a noun has more than one meaning. TABASCO lets the reader examine the contexts in which that noun occurs.\n\nThe article in Science of Computer Programming documents the software. The earlier ambiguity paper explains the language-analysis method behind it."
+      ]
+    ],
+    "links": [
+      [
+        "Software article · Science of Computer Programming",
+        "https://doi.org/10.1016/j.scico.2023.102994"
+      ],
+      [
+        "JADS research profile",
+        "https://www.jads.nl/researcher/ambarish-moharil/"
+      ]
+    ],
+    "related": [
+      "ambiguity"
+    ],
+    "source": "Software article · Science of Computer Programming",
+    "maturity": "Published"
+  },
+  {
+    "slug": "asfbot",
+    "domain": "methods",
+    "label": "Software repositories",
+    "title": "Between JIRA and GitHub: ASFBot and its Influence on Human Comments in Issue Trackers",
+    "year": "2022",
+    "status": "Conference paper",
+    "authors": "A. Moharil, D. S. Orlov, S. Jameel, T. Trouwen, N. W. Cassee and A. Serebrenik",
+    "question": "How does the introduction of a bot between development platforms relate to human commenting?",
+    "sections": [
+      [
+        "What work does a bot take over?",
+        "An Apache developer merges a change on GitHub. Colleagues following the issue in JIRA need to hear about it. ASFBot carries the update between the two systems.\n\nA developer might stop posting links by hand and still spend just as long discussing a fix. We therefore counted comments mentioning pull requests or fixes separately from human comments overall."
+      ],
+      [
+        "From Maven to nine projects",
+        "An initial look at Maven suggested that human comments increased after adoption. We used SmartSHARK to examine nine Apache projects with a year of activity on either side of adoption.\n\nWe selected projects with no other identified issue-tracker bot. Including other automated accounts could mix generated messages into the human behaviour we wanted to measure."
+      ],
+      [
+        "What happened at adoption?",
+        "We asked two questions. Was there an immediate change when the bot arrived? Did the monthly trend change afterwards? A mixed-effects regression allowed projects to differ and accounted for active developers and issue counts.\n\nFor comments mentioning pull requests or fixes, the monthly median per issue dropped at adoption. The previous downward trend then reversed.\n\nFor human comments overall, the main study detected no significant adoption effect."
+      ],
+      [
+        "What comment counts leave open",
+        "A project can delegate an update while its broader conversation carries on. Counts alone cannot tell us whether developers saved time, improved a discussion or moved it elsewhere. Our sample also leaves open what happens when several bots work together."
+      ]
+    ],
+    "links": [
+      [
+        "MSR 2022 · institutional record and paper",
+        "https://research.tue.nl/en/publications/between-jira-and-github-asfbot-and-its-influence-on-human-comment/"
+      ],
+      [
+        "Read the published paper (PDF)",
+        "https://cassee.dev/files/asfbot.pdf"
+      ]
+    ],
+    "related": [],
+    "source": "Moharil, Orlov, Jameel, Trouwen, Cassee and Serebrenik, MSR 2022. See §§2–3, Table 1 and §5.",
+    "maturity": "Published"
+  },
+  {
+    "slug": "pathflow-studio",
+    "domain": "software",
+    "label": "Pathflow Studio",
+    "title": "Pathflow Studio",
+    "year": "",
+    "status": "Software project",
+    "authors": "Ambarish Moharil",
+    "question": "How can we inspect one fitted network at a checkpoint and compare its structural and conditional observers?",
+    "sections": [
+      [
+        "Inspecting one checkpoint",
+        "Choose an architecture and dataset in the local Flask interface. A worker runs training jobs in sequence and records checkpoints. Pause at a checkpoint to inspect the fitted network. A probe of the gates at that frozen state can be compared with the original training trajectory."
+      ],
+      [
+        "Following a run",
+        "The application separates the calculation of path measures from metric fitting and inspection. In a convolutional network, it tracks individual uses of a shared weight at different spatial positions.\n\nThe Observatory shows histograms over time and lets the user compare checkpoints. Numerical histories can be exported as CSV or JSON."
+      ],
+      [
+        "Which comparisons does the auditor accept?",
+        "The auditor checks comparison signatures, duplicate run identifiers and parameter hashes. Compatible independent runs can enter paired Wilcoxon tests. The bootstrap resamples whole runs.\n\nThe specified family of occupancy tests uses a Holm adjustment for multiple comparisons. Normalised deficit stays descriptive where it repeats the ordering already given by occupancy."
+      ],
+      [
+        "What the release establishes",
+        "The linked source revision documents these features. Residual geometry runs within a budget, and its structural reference is experimental. Independently reproducing the manuscript’s population results remains a separate task."
+      ]
+    ],
+    "links": [
+      [
+        "Source repository",
+        "https://github.com/a-moharil/pathflow-studio"
+      ],
+      [
+        "Inspected source revision",
+        "https://github.com/a-moharil/pathflow-studio/tree/b944368de1a6ac4ccc243f91d438474ef7dc05e8"
+      ],
+      [
+        "Statistical implementation",
+        "https://github.com/a-moharil/pathflow-studio/blob/b944368de1a6ac4ccc243f91d438474ef7dc05e8/lab/auditor/statistics.py"
+      ]
+    ],
+    "related": [
+      "path-flow"
+    ],
+    "source": "Repository revision b944368de1a6ac4ccc243f91d438474ef7dc05e8",
+    "maturity": "Public source release"
+  },
+  {
+    "slug": "optimiser-observers",
+    "domain": "neural",
+    "label": "Optimiser dynamics",
+    "title": "Optimiser dynamics and the choice of observer",
+    "year": "",
+    "status": "Developing investigation",
+    "authors": "Ambarish Moharil",
+    "question": "When validation error settles, which structural quantities continue to change?",
+    "sections": [
+      [
+        "When validation error settles",
+        "The path-flow manuscript compares optimisers within matched architecture and environment groups. In the reported MLP comparison, the entropy deficit rose by 3.323 nats under Adam and 0.062 nats under SGD. A larger deficit means that path mass is more concentrated."
+      ],
+      [
+        "Do nearby training runs diverge?",
+        "That is a different measurement. It requires runs starting close together, a way to measure their separation, a time window and control over random updates.\n\nAn exponential tilt describes how a distribution is reweighted. The formula alone gives no estimate of a Lyapunov exponent. Sensitive dependence remains an open question here."
+      ]
+    ],
+    "links": [],
+    "related": [
+      "path-flow",
+      "scale-diagnostics"
+    ],
+    "source": "Path-flow manuscript §§4–5; author’s developing research brief.",
+    "maturity": "Ongoing research"
+  },
+  {
+    "slug": "network-symmetries",
+    "domain": "neural",
+    "label": "Representational symmetry",
+    "title": "Which changes of coordinates preserve a network?",
+    "year": "",
+    "status": "Research programme",
+    "authors": "Ambarish Moharil",
+    "question": "How do we distinguish a different parameter description from a different function?",
+    "sections": [
+      [
+        "Renaming hidden neurons",
+        "Take a hidden layer whose activation acts on each coordinate separately. Permute the incoming rows and their biases. Undo that permutation in the next weight matrix.\n\nThe hidden units now have different labels, but the next layer receives the same weighted sum. A measurement attached to a neuron index must follow the relabelling."
+      ],
+      [
+        "Rescaling a ReLU unit",
+        "For a bias-free ReLU hidden unit, multiply every incoming weight by the same positive factor. Divide every outgoing weight by that factor. The hidden activation scales up and the outgoing weights cancel the change.\n\nA complete path through the unit includes both factors. Its squared gain stays the same. The path-measure record lets you vary the factor yourself."
+      ],
+      [
+        "What would count as broken symmetry?",
+        "An apparent asymmetry might come from how we label the parameters, what we choose to measure, or what happens during training. To distinguish these, we need to specify the transformation, say what should stay symmetric, and choose a measurement that can detect a departure."
+      ]
+    ],
+    "links": [
+      [
+        "2025 weight-space formalism",
+        "https://arxiv.org/abs/2503.14298"
+      ]
+    ],
+    "related": [
+      "weight-spaces",
+      "path-flow"
+    ],
+    "source": "Workshop paper and path-flow manuscript §3.2.",
+    "maturity": "Ongoing research"
+  },
+  {
+    "slug": "automation-demand",
+    "domain": "writing",
+    "label": "Automation and demand",
+    "title": "Human-in-the-Loop Automation and the Demand Externality: A Generalized Response to The AI Layoff Trap",
+    "year": "2026",
+    "status": "Authored working paper",
+    "authors": "Ambarish Moharil",
+    "question": "When AI covers a task, how much worker income is actually displaced?",
+    "sections": [
+      [
+        "One shift, two offices",
+        "Imagine two offices that use AI to draft reports. In one, staff spend the hours they save checking difficult cases. In the other, the firm drops a paid shift.\n\nThe same share of tasks now involves AI in both offices. Only the second office has cut paid hours. Counting AI-assisted tasks misses that difference."
+      ],
+      [
+        "How much labour does a task lose?",
+        "Falk and Tsoukalas’s model of the AI layoff trap ties automation to labour displacement. My paper separates two decisions. How much work does AI reach? How much labour does it replace in the tasks it reaches?\n\nI call the first quantity coverage and the second depth. Suppose AI reaches half the tasks and replaces one fifth of the labour in each of those tasks. In the model, it displaces one tenth of the original labour requirement. I call that worker-equivalent displacement.\n\nThere is a further question about income. A worker who moves into another paid role may retain much of their spending power."
+      ],
+      [
+        "Who bears the lost sales?",
+        "Suppose households spend less after their paid work is cut. Some of the lost sales fall on the firm that cut the shift. Other firms lose customers too. A manager weighing the cost of the decision has little reason to count a sale lost at someone else’s shop.\n\nThe model puts a size on that spillover. Let δ be displacement depth. Let ℓ be the sector’s lost demand per worker-equivalent displaced. An extra unit of coverage then costs the sector ℓδ in demand.\n\nIf the adopting firm earns a share θ of sector revenue, it bears ℓδθ of that loss. The other firms bear the rest, ℓδ(1 − θ).\n\nWhen paid labour stays in place, δ is zero and this channel of lost demand disappears. With full replacement and N equally sized firms, the loss to the others is ℓ(1 − 1/N). That recovers the original model’s result. Firms may still have a separate incentive to adopt AI to improve output or win market share."
+      ],
+      [
+        "What the model predicts",
+        "I compare the choices firms make independently with the choices they would make if they counted lost sales across the sector. Figures 2 and 3 track both coverage and displacement.\n\nIn some model settings, competition leads firms to use AI in many more tasks than they would jointly choose, with little extra displacement. In others, it pushes firms towards designs that replace more labour. To judge which setting fits a real sector, we need evidence on wages, reassignment, spending and market shares."
+      ],
+      [
+        "What would a policy act on?",
+        "A tax on every AI-assisted task would treat the two offices alike. A charge tied to displacement would distinguish them. Wage insurance would intervene later, when the worker’s income falls. Profit sharing offers another way for gains to reach households.\n\nWhen a firm says AI now does half its work, I want to know what happened to the people who did that work last week. What are they doing on Monday, and what income goes home with them?"
+      ]
+    ],
+    "links": [
+      [
+        "Full authored report · 10 June 2026",
+        "/papers/automation-demand.pdf"
+      ]
+    ],
+    "related": [],
+    "source": "Author’s working paper, 10 June 2026. §§2–3 derive the model and compare equilibria. Figures 2–4 and §4 examine the consequences and instruments.",
+    "maturity": "Dated author report",
+    "essayTitle": "When AI goes to work, who buys what it makes?",
+    "lead": "A firm saves money when it cuts a shift. The workers on that shift also buy things. If their income falls, where do the lost sales show up?"
+  },
+  {
+    "slug": "continental-charter",
+    "domain": "writing",
+    "label": "Continental Convergence Charter",
+    "title": "Toward a Continental Convergence Charter (CCC)",
+    "year": "2025",
+    "status": "Institutional proposal",
+    "authors": "Ambarish Moharil",
+    "question": "Which institutions could support regional cooperation among states with different security alignments?",
+    "sections": [
+      [
+        "Who can promise access to a port?",
+        "Imagine that the port needs a larger terminal. The coastal state controls the harbour. Its inland neighbour needs the terminal and a railway across the border.\n\nBoth stand to gain. But once the inland state has paid its share, what happens if the coastal state closes the port? An agreement has to answer that question before either government can judge the investment."
+      ],
+      [
+        "Two institutions with different jobs",
+        "In the Continental Convergence Charter, I propose a Port Infrastructure Commission to coordinate access and planning and handle disputes. If a ship is turned away, the inland state needs somewhere to take its complaint.\n\nI also propose a Stabilization and Infrastructure Fund. It would bring together national contributions, development finance and private capital. The parties would still have to agree on who pays a cost overrun and how to divide the revenue."
+      ],
+      [
+        "What can a smaller member refuse?",
+        "The charter is a proposal for a voluntary, non-military forum. Countries in the Balkans, the Baltic region and Eastern Europe could cooperate on a project while retaining their own security alignments. The commitments to sovereign equality and non-aggression draw on the UN Charter and the Helsinki Final Act.\n\nASEAN’s use of consultation illustrates a trade-off. A small member needs the power to refuse an unfavourable deal. The same power allows a member to delay a project the others support. A narrow remit and an agreed way to mediate disputes would matter in practice."
+      ],
+      [
+        "The first test",
+        "I propose beginning with a founding convention and ratification. A provisional secretariat would then oversee pilot projects. A smaller state could see how one agreement worked before committing to another.\n\nDid freight keep moving when relations worsened? Was revenue shared as agreed? Did the weaker party get a hearing?\n\nMy conjecture is that a continuing economic relationship can give both governments a reason to exercise restraint. It can also give the stronger government leverage. The first costly disagreement would help us see which effect was at work."
+      ]
+    ],
+    "links": [
+      [
+        "Full authored proposal · June 2025",
+        "/papers/continental-charter.pdf"
+      ]
+    ],
+    "related": [],
+    "source": "Author’s proposed charter, June 2025. See the executive summary, institutional design, §8 on ports and finance, and the implementation roadmap.",
+    "maturity": "Dated author proposal",
+    "essayTitle": "How much do neighbours have to agree on?",
+    "lead": "Two neighbouring countries want to move freight through the same port. They disagree about security. What would they have to agree on for a single shipment to get through?"
+  },
+  {
+    "slug": "national-assemblies",
+    "label": "National assembly size",
+    "title": "How Large Should National Assemblies Be? Population, Literacy and Assembly Size",
+    "domain": "writing",
+    "year": "2026",
+    "status": "Research manuscript",
+    "authors": "Ambarish Moharil",
+    "maturity": "December 2026 manuscript",
+    "question": "How did the same 120 parliaments come to support two different laws of representation?",
+    "sections": [
+      [
+        "Two demands on a representative’s time",
+        "Adding a seat gives each member fewer people to represent. It also adds a colleague to a chamber that must reach decisions together.\n\nRein Taagepera modelled the second demand by counting possible pairs of members. Balancing the two demands led to a cube-root relationship. On that rule, a country with eight times the population would have twice as many seats.\n\nA later argument counted each member’s direct contacts with colleagues. That gave a square-root rule. A country would need only four times the population to have twice as many seats. The distinction matters most for large countries."
+      ],
+      [
+        "The same 120 chambers, counted three ways",
+        "I returned to the 120 assemblies in Taagepera’s 1972 table. I kept every seat count fixed. I changed only whom I counted as the population represented.\n\nTaagepera’s “active population” combined total population, the working-age share and literacy. With that definition, the fitted exponent was 0.332, almost exactly one third.\n\nUsing total population gave 0.459. Counting adults aged 18 or over gave 0.462. With adults as the denominator, the square-root rule predicted held-out countries about as well as a model that estimated the exponent from the data.\n\nThe historical support for a particular rule therefore depends on whom we count. Both results came from the same chambers."
+      ],
+      [
+        "Counting adults and measuring literacy separately",
+        "Multiplying adult population by literacy gives the two factors equal weight. Doubling either one doubles the product. I fitted them separately to test that assumption.\n\nIn the mid-1960s, countries with 10% more adults at a given literacy rate had about 4.3% more seats on the fitted line. At a given adult population, a 10% relative increase in literacy corresponded to about 1.5% more seats. Literacy carried less weight in the historical fit.\n\nThese figures describe differences among countries. They say nothing about an individual citizen’s entitlement to representation."
+      ],
+      [
+        "Does the rule travel to today’s parliaments?",
+        "I compared 189 functioning lower or single chambers using Inter-Parliamentary Union records and United Nations estimates of the adult population. To test prediction, I left out one country, fitted the model on the rest and predicted the omitted chamber. I repeated this for each country.\n\nUsing 2023 adult populations gave an exponent of 0.379, with a robust standard error of 0.015. A country with twice as many adults had about 30% more seats on the fitted line. Imposing the square-root rule gave poorer predictions."
+      ],
+      [
+        "Why the modern literacy estimate is uncertain",
+        "Measured literacy rates were available for 128 countries. Assigning a rate of 99% to 36 additional high-income countries brought the sample to 164.\n\nThe fitted literacy exponent was 0.160, close to the historical estimate. Its standard error was 0.127. Many countries were close to universal literacy, leaving little variation from which to estimate its effect. Adding literacy did not improve prediction in this sample.\n\nI also examined change within 107 countries. For each, I calculated how far its 1965 literacy rate was from 100%. Using that gap produced a similar coefficient. The gap measures room for improvement. It does not tell us how much literacy actually rose."
+      ],
+      [
+        "Where India started",
+        "I left India out when estimating its benchmarks. The historical model using both adult population and literacy gave 483 seats for India in 1965. The Lok Sabha had 503. Using adult population alone gave 782.\n\nThose estimates tell different stories. On the first, India started close to its international benchmark. On the second, its chamber already looked small. Seat allocation remained largely fixed after 1976 while the adult population continued to grow. By 2026 there were 543 elected members."
+      ],
+      [
+        "How to read the 2027 benchmark",
+        "On a 2011 census basis, the model gives 888 seats. That calculation combines the census population total, the UN estimate of the adult share and UNESCO’s adult literacy figure.\n\nFor 2027, I used the UN projection of 1.073 billion adults and held literacy at its 2024 value of 78.2%. The model gives a median of 1,025 seats, roughly 1.05 million adults per member.\n\nTwo ranges answer different questions. How precisely can we estimate that median? Its 95% confidence interval runs from 857 to 1,226 seats.\n\nHow much might an individual chamber of India’s scale differ from the median? The paper’s illustrative 95% prediction range runs from about 450 to 2,300 seats. The observed 543 falls inside it."
+      ],
+      [
+        "What the comparison can settle",
+        "India has moved away from its own earlier position relative to the countries in the study. That is a more specific finding than saying that its parliament has too few seats.\n\nChoosing a chamber size asks more of us. How closely should members know their constituencies? How should smaller regions be heard? An international benchmark gives citizens a point of comparison. The answers to those questions require a political judgement."
+      ]
+    ],
+    "source": "Source: the December 2026 manuscript. The essay uses its historical reconstructions, cross-validation results and India scenarios.",
+    "links": [
+      [
+        "Read the full paper (PDF)",
+        "/papers/national-assemblies.pdf"
+      ]
+    ],
+    "related": [
+      "automation-demand",
+      "asfbot"
+    ],
+    "essayTitle": "How large should a parliament grow?",
+    "lead": "In 1965, one seat in India’s Lok Sabha represented roughly half a million adults. By 2026, it represented close to two million. How much of that change would we expect in a country whose population grew as India’s did?"
+  },
+  {
+    "slug": "proof-and-understanding",
+    "domain": "writing",
+    "label": "Proof and understanding",
+    "title": "What would incompleteness establish about mathematical understanding?",
+    "year": "",
+    "status": "Philosophical inquiry",
+    "authors": "Ambarish Moharil",
+    "question": "What premises are needed to pass from a limitation of a formal system to a claim about a mind?",
+    "sections": [
+      [
+        "What exactly does the machine promise?",
+        "I can check a proof the machine has printed. I read each line and ask whether it follows from the axioms and the earlier lines by an allowed rule.\n\nEven a hundred correct proofs leave two questions open. Will the machine ever print a false conclusion? Is there a truth about the natural numbers that its rules will never settle?"
+      ],
+      [
+        "Three properties of a rulebook",
+        "A theory is sound for the natural numbers if everything it proves is true of those numbers.\n\nConsistency is a weaker requirement. The theory must never prove both a statement and its negation.\n\nCompleteness asks something else. For every statement in its language, can the theory prove that statement or its negation? Knowing that a statement has a truth value gives me no procedure for finding it."
+      ],
+      [
+        "What Gödel establishes",
+        "Consider a consistent theory whose axioms can be listed by an effective procedure. Suppose it can express enough arithmetic. The first incompleteness theorem says there will be a sentence for which the theory proves neither the sentence nor its negation.\n\nThe argument associated with Roger Penrose takes a further step. A mathematician can reason about the machine’s entire rulebook. Could that mathematician recognise an arithmetic truth beyond the machine’s reach?\n\nThe difficulty is the word “recognise”. My conclusion about the machine depends on what I can establish about its rules. If the machine supposedly captures my own reasoning, what grounds do I have for trusting those rules in every case?"
+      ],
+      [
+        "What would justify a new axiom?",
+        "I can add an axiom and see what follows. If the stronger theory still meets the theorem’s conditions, it too will leave some sentences unsettled.\n\nFor me, the question about understanding arises one step earlier. Checking a proof tells me whether a conclusion follows from an axiom. What makes me willing to accept that axiom in the first place?"
+      ]
+    ],
+    "links": [
+      [
+        "Background reading · Gödel’s incompleteness theorems",
+        "https://plato.stanford.edu/entries/goedel-incompleteness/"
+      ]
+    ],
+    "related": [],
+    "source": "Exploratory essay developed from the author’s working inventory, entries 45–47 on proof, soundness and mathematical understanding.",
+    "maturity": "Open question",
+    "essayTitle": "What do we learn when we understand a proof?",
+    "lead": "Imagine a machine that promises to print every arithmetic proof I could ever give. Gödel’s incompleteness theorem tells us something precise about such a machine. What would it take to draw a conclusion about me?"
+  },
+  {
+    "slug": "narrative-worlds",
+    "domain": "writing",
+    "label": "Narrative worlds",
+    "title": "Consistency in a changing narrative world",
+    "year": "",
+    "status": "Exploratory formulation",
+    "authors": "Ambarish Moharil",
+    "question": "How could a writer spot a contradiction after revising an earlier event?",
+    "sections": [
+      [
+        "The decision on Monday night",
+        "Three chapters later, a councillor acts on the news on Monday night. After the revision, the messenger is still on the road when the councillor makes the decision.\n\nEach scene makes sense on its own. Read together, they raise a question. Who told the councillor?"
+      ],
+      [
+        "When an event happens and when we hear about it",
+        "The novelist can put the council meeting in the last chapter. It still happened on Monday. A reader can learn about it on the last page while the councillor must have had a reason to act that night.\n\nI would begin a model of the story by tracing just one letter. Who wrote it? Who carried it? Who read it before the meeting? A messenger can hold a sealed letter all day without knowing what it says."
+      ],
+      [
+        "A note the writer can act on",
+        "I would want the model to leave a note like this. “The councillor acts on the news on Monday. The earliest source I can trace arrives on Tuesday.”\n\nThe writer could move the meeting. They could add a second informant. Or they might keep the discrepancy deliberately. If the councillor claims that the messenger told them on Monday, the reader now has a reason to suspect a lie."
+      ],
+      [
+        "What remains the writer’s choice",
+        "I would test this idea on a small fictional world. Can the writer inspect the chain of events? Can they point to a conversation the model overlooked?\n\nEven a perfect timeline leaves many endings open. It can tell a writer what the councillor could have known. The writer still decides what the councillor does with that knowledge."
+      ]
+    ],
+    "links": [],
+    "related": [],
+    "source": "Exploratory essay developed from the author’s working inventory, entries 52–55 on formal narrative worlds, character arcs and consistency. The messenger example illustrates the proposal.",
+    "maturity": "Exploratory",
+    "essayTitle": "What holds a fictional world together?",
+    "lead": "A messenger brings news to a city on Monday. In a later draft, the novelist moves the arrival to Tuesday. Which other scenes now need a second look?"
+  },
+  {
+    "slug": "boundary-inference",
+    "domain": "writing",
+    "label": "Boundary-constrained inference",
+    "title": "What lies outside a model’s inference space?",
+    "year": "",
+    "status": "Exploratory formulation",
+    "authors": "Ambarish Moharil",
+    "question": "When a model cannot express an answer, what part of the system imposed the restriction?",
+    "sections": [
+      [
+        "A connection the planner missed",
+        "Suppose I can leave after 9 am. The ferry leaves at noon. There is no direct train to the harbour.\n\nThere is a train at 9:15 that gets me to a junction at 10. From there, a second train reaches the harbour at 11:30. I can make the ferry.\n\nA planner set to “direct trains only” could search all morning and still miss that journey. Its search was complete for direct trains. My question allowed a change."
+      ],
+      [
+        "Three questions to ask about an empty result",
+        "Could I state my question? If the planner has no field for the arrival deadline, I can ask for trains to the harbour. I still have to check the ferry time myself.\n\nCould the planner describe a valid answer? If it accepts the deadline but lists only direct trains, my two-train journey lies outside its options.\n\nDid it finish checking those options? A planner might allow changes and still run out of time before it checks the junction. Here, letting the search continue could help.\n\nOnly if the timetable covers the journeys I allow, the planner applies my constraints correctly, and it rules out every eligible journey can I conclude that none works on that timetable."
+      ],
+      [
+        "Using the deadline during the search",
+        "A deadline can help before a search is over. Suppose another train reaches the junction at 11:45. If every onward service arrives after noon, the planner can stop exploring that branch.\n\nThis is where the analogy with mathematical physics enters. An initial-value problem gives a starting state and a rule for how it evolves. A boundary-value problem asks for a solution that satisfies conditions at different points. The ferry example borrows one idea from the latter. A condition at the destination can help us judge a choice made earlier."
+      ],
+      [
+        "How I would test the idea",
+        "I would start with a small timetable and list every journey that meets the deadline. That list gives me an answer key. I would include a day when no journey works.\n\nBoth planners would get the same timetable, the same rules about changes and the same search budget. One would check the deadline only after constructing a journey. The other could use it to eliminate branches along the way.\n\nI would record which valid journeys each planner found, how many connections it examined, and whether it finished before its budget expired.\n\nOn a day with a valid connection, the answer key lets me find out why a planner missed it. On a day with no connection, I can ask whether the planner actually established that fact before it stopped. That distinction is what I want to test."
+      ]
+    ],
+    "links": [],
+    "related": [],
+    "source": "Exploratory essay developed from the author’s working inventory, entries 40–43 on initial conditions, boundary conditions and possible reasoning trajectories. The timetable is an illustrative case.",
+    "maturity": "Exploratory",
+    "essayTitle": "When does a failed search rule out an answer?",
+    "lead": "A journey planner says it found no train to the harbour before the last ferry. Can I conclude that I can’t get there? That depends on which journeys the planner checked."
+  },
+  {
+    "slug": "entropy-classification",
+    "domain": "methods",
+    "label": "Entropy-based classification",
+    "title": "To Reduce Gross NPA and Classify Defaulters Using Shannon Entropy",
+    "year": "2020",
+    "status": "Preprint",
+    "authors": "Ambarish Moharil, Nikhil Sonavane, Chirag Kedia and Mansimran Singh Anand",
+    "question": "How can local and global entropy enter a classification rule for loan records?",
+    "sections": [
+      [
+        "Testing an entropy-based rule",
+        "The preprint uses local and global Shannon entropy to construct a classifier for loan records. It compares the rule with existing methods on the study dataset.\n\nHow accurately the rule would work in deployment, and how fairly it would treat borrowers, would require separate evaluations."
+      ]
+    ],
+    "links": [
+      [
+        "arXiv author record",
+        "https://arxiv.org/abs/2004.14418"
+      ]
+    ],
+    "related": [],
+    "source": "arXiv:2004.14418",
+    "maturity": "Public preprint"
+  }
+]

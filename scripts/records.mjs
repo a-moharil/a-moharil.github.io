@@ -1,0 +1,65 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const works = JSON.parse(fs.readFileSync("src/content/works.json", "utf8"));
+const pages = JSON.parse(fs.readFileSync("src/content/pages.json", "utf8"));
+const ids = new Set(works.map((w) => w.slug));
+assert.equal(ids.size, works.length);
+const template = fs.readFileSync("dist/index.html", "utf8");
+const origin = process.env.SITE_ORIGIN ||
+  "https://ambarish-moharil-research-portfolio.samhii.chatgpt.site";
+const escape = (s) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+function write(path, title, description) {
+  const name = escape(title + " | Ir. Ambarish Moharil"),
+    desc = escape(description),
+    url = origin + path;
+  const html = template
+    .replace(/<title>.*?<\/title>/, "<title>" + name + "</title>")
+    .replace(
+      /<meta name="description"[^>]*>/,
+      '<meta name="description" content="' + desc + '"/>',
+    )
+    .replace(
+      "</head>",
+      `<link rel="canonical" href="${url}"/><meta property="og:type" content="website"/><meta property="og:title" content="${name}"/><meta property="og:description" content="${desc}"/><meta property="og:url" content="${url}"/><meta name="robots" content="index,follow"/></head>`,
+    );
+  fs.mkdirSync("dist" + path, { recursive: true });
+  fs.writeFileSync("dist" + path + "index.html", html);
+}
+write(
+  "/",
+  "Research portfolio",
+  "Geometry, structure and temporal evolution of neural networks, research software and independent writing.",
+);
+for (const [id, [name, desc]] of Object.entries(pages))
+  write("/" + id + "/", name, desc);
+for (const w of works) {
+  assert.match(w.slug, /^[a-z0-9-]+$/);
+  for (const f of [
+    "title",
+    "question",
+    "status",
+    "authors",
+    "maturity",
+    "source",
+  ])
+    assert.ok(w[f], w.slug + ": " + f);
+  assert.ok(w.sections.length);
+  for (const [, url] of w.links) {
+    if (url.startsWith("/papers/")) assert.ok(fs.existsSync("dist" + url));
+    else assert.equal(new URL(url).protocol, "https:");
+  }
+  for (const id of w.related) assert.ok(ids.has(id));
+  write("/work/" + w.slug + "/", w.essayTitle || w.label, w.lead || w.question);
+}
+console.log(
+  "Validated " +
+    works.length +
+    " work records and " +
+    Object.keys(pages).length +
+    " section routes.",
+);

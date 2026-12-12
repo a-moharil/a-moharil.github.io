@@ -1,28 +1,5 @@
 import { NamedText } from "./Brands";
-const figures: Record<string, [string, string, string, string][]> = {
-  "weight-spaces": [
-    [
-      "weight-scales",
-      "Finite-scale estimates for weight arrays",
-      "The fully connected comparison (left) and ResNet-18 convolutional layers (right) vary the integer dilation. Read the estimates at the sampled scales. Moharil et al., 2025, Figure 1, p. 8. Cropped from the authors’ figure, CC BY 4.0.",
-      "https://arxiv.org/abs/2503.14298",
-    ],
-  ],
-  "temporal-geometry": [
-    [
-      "temporal-architecture",
-      "Architecture of the temporal graph meta-network",
-      "Parameter snapshots enter a hyperbolic attention model whose kernels evolve across the trace. Original architecture diagram, Moharil, ICLR 2026, Figure 1, p. 4.",
-      "https://proceedings.iclr.cc/paper_files/paper/2026/file/86d70cc74581ba2d110f57526ebf2473-Paper-Conference.pdf#page=4",
-    ],
-    [
-      "temporal-embedding",
-      "The same MLP at checkpoints 11 and 97",
-      "Empirical figure from a 13-layer CIFAR-10 implicit neural representation. Layer colours identify neurons in a two-dimensional projection of learnt ten-dimensional embeddings. Moharil, ICLR 2026, Figure 2, p. 10.",
-      "https://proceedings.iclr.cc/paper_files/paper/2026/file/86d70cc74581ba2d110f57526ebf2473-Paper-Conference.pdf#page=10",
-    ],
-  ],
-};
+const figures: Record<string, [string, string, string, string][]> = {};
 export function SourceFigures({ slug }: { slug: string }) {
   return (
     <>

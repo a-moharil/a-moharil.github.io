@@ -1,0 +1,126 @@
+<div class="essay-summary">
+  <p class="summary-label">The study in brief</p>
+  <ol>
+    <li>Apache projects often develop on GitHub while discussing issues in JIRA. ASFBot updates the JIRA issue when a pull request that references it is opened or closed, so a developer no longer has to post that update by hand.</li>
+    <li>We asked whether the bot changed how people comment in the issue tracker: specifically in comments that mention pull requests and fixes, and in human comments overall.</li>
+    <li>An exploratory study of Maven suggested two hypotheses. We tested them with a regression discontinuity design on nine Apache projects in which ASFBot was the only bot active.</li>
+    <li>Comments mentioning pull requests and fixes dropped immediately at adoption, and their previous downward monthly trend reversed. Both effects are significant.</li>
+    <li>The bot had no significant effect on human comments overall. Their volume was explained by the number of active developers and issues.</li>
+  </ol>
+</div>
+
+<section id="problem">
+<h2>The problem the bot solves</h2>
+<p>Many open-source projects join foundations such as the Apache Software Foundation (ASF) in part for the infrastructure they provide, including the JIRA issue tracker. Issue trackers are where developers exchange ideas, track bugs and make decisions. At the same time, much Apache development happens on GitHub. When a pull request is merged on GitHub, the related JIRA issue is not updated automatically, and the two discussions can drift apart.</p>
+<p>ASFBot, a general secretarial bot run by the ASF, closes that gap. When a pull request referencing a JIRA issue is created or closed, the bot posts the update to the issue. A human developer no longer needs to remember to do it.</p>
+<p>Earlier studies had shown that bots are widely adopted in open-source projects and have measurable effects on how developers communicate and review pull requests. Those studies concerned bots acting on pull requests. Bots were known to be active in issue trackers too, but their effect there had not been studied. We posed two research questions:</p>
+<ol>
+  <li><strong>RQ1:</strong> Does the ASFBot impact the number of comments made by humans which mention PRs and fixes across the issue-trackers of Apache projects?</li>
+  <li><strong>RQ2:</strong> Does the ASFBot impact the number of comments made by humans in the issue-trackers of Apache projects?</li>
+</ol>
+<p>The two questions separate the work the bot takes over from the rest of the conversation. If the bot now posts the links, people might stop posting them, which RQ1 measures. Whether they then discuss issues more or less is a separate question, measured by RQ2.</p>
+</section>
+
+<section id="design">
+<h2>Study design</h2>
+<p>We followed a design conceptually similar to Wessel et al.’s study of code-review bots. First, an exploratory case study of one project generates hypotheses. Then a regression discontinuity design (RDD) across several projects tests them. Wessel et al. studied bots that act on code review. We study one bot acting on issue trackers, so the dependent variables differ. All data come from version 2.1 of the SmartSHARK dataset. The scripts and data are available as a replication package on Figshare.</p>
+<p>For every project and month we computed the same activity indicators:</p>
+<ul>
+  <li><strong>no_devs</strong>: the number of developers who commented on an issue that month;</li>
+  <li><strong>no_issues</strong>: the number of unique issues that month;</li>
+  <li><strong>years</strong>: project age, from the start of activity to the last available comment;</li>
+  <li><strong>comments</strong>, the dependent variable: for RQ1, the monthly median number of human comments containing keywords related to pull requests and fixes; for RQ2, the monthly median number of human comments per issue.</li>
+</ul>
+</section>
+
+<section id="maven">
+<h2>An exploratory look at Maven</h2>
+<p>We began with Maven, where ASFBot is very active: it writes 8.129% of comments across the project’s two issue trackers. Maven has 1,156 unique human developers and 5,073 unique issues.</p>
+<p>SmartSHARK records no explicit adoption date, so we took the first day on which an ASFBot comment appears: 3 December 2014. To allow for a period of instability after the bot’s introduction, we excluded the following 30 days. We then collected 12 months of data before adoption and 12 months after the excluded period. Other studies of interventions in software engineering take the same precaution.</p>
+
+<figure class="paper-figure">
+  <a href="/figures/essays/asfbot-fig1.webp"><img src="/figures/essays/asfbot-fig1.webp" width="684" height="252" loading="lazy" alt="Line chart over 24 months for Maven of the monthly number of developers, number of issues and median comments mentioning pull requests and fixes."></a>
+  <figcaption><b>Monthly count of issues, developers and median comments which mention PRs and fixes for Maven</b> (RQ1). Paper, Figure 1. <a href="https://cassee.dev/files/asfbot.pdf#page=2">Source</a></figcaption>
+</figure>
+<figure class="paper-figure">
+  <a href="/figures/essays/asfbot-fig2.webp"><img src="/figures/essays/asfbot-fig2.webp" width="684" height="252" loading="lazy" alt="Line chart over 24 months for Maven of the monthly number of developers, number of issues and median human comments."></a>
+  <figcaption><b>Monthly count of issues, developers and median comments of Maven</b> (RQ2). Paper, Figure 2. <a href="https://cassee.dev/files/asfbot.pdf#page=2">Source</a></figcaption>
+</figure>
+
+<p>We compared the distributions before and after adoption with the Mann–Whitney–Wilcoxon test, reporting Cliff’s delta as the effect size. For comments mentioning pull requests and fixes, we found no effect (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.41421</mn></mrow><annotation encoding="application/x-tex">p=0.41421</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.09</mn></mrow><annotation encoding="application/x-tex">\delta=0.09</annotation></semantics></math>). For human comments overall, we found an increase (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.013</mn></mrow><annotation encoding="application/x-tex">p=0.013</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">\delta=0.64</annotation></semantics></math>). These became our hypotheses:</p>
+<ul>
+  <li><strong>H1:</strong> There is no effect on the comments mentioning PRs and fixes after the adoption of the ASFBot.</li>
+  <li><strong>H2:</strong> There is an increase in the human comment rate after the adoption of the ASFBot.</li>
+</ul>
+<p>A single project compared before and after cannot separate the bot from anything else that changed in Maven around December 2014. The main study is designed to do that across projects while controlling for activity.</p>
+</section>
+
+<section id="data">
+<h2>From 77 projects to nine</h2>
+<p>The main study uses the issue-comment collection of SmartSHARK, which covers 77 projects. Measuring human behaviour requires removing bot comments, both ASFBot’s and those of any other bot.</p>
+<ol>
+  <li><strong>Finding ASFBot.</strong> We listed the 45 accounts with “ASF” in their name. Two authors inspected their comments for bot templates such as “This is an automated message from the Apache Git Service”, and two further authors confirmed the result. ASFBot uses two account IDs.</li>
+  <li><strong>Finding other bots.</strong> We applied two methods. A supervised classifier from Golzadeh et al., using TF-IDF features and naive Bayes, flagged about 1,289 accounts, of which manual review confirmed only 8 as bots. Regular expressions such as “[bot]” flagged 148 accounts. The first two authors reviewed each account’s name, e-mail, comments and comment count. In total we identified 100 bots active in the issue trackers. The labels are part of the replication package.</li>
+  <li><strong>Selecting projects.</strong> ASFBot was active in 64 of the 77 projects. We kept only projects in which ASFBot was the only bot, so that its effect could be studied in isolation: 21 projects remained. Of these, we kept projects active for at least one year both before and after adoption, a common threshold in RDD studies.</li>
+</ol>
+<p>The nine projects are Maven, MINA SSHD, Santuario (Java), Commons BCEL, Jackrabbit, Roller, Gora, OpenWebBeans and Directory Studio.</p>
+</section>
+
+<section id="model">
+<h2>The regression discontinuity model</h2>
+<p>A regression discontinuity design in time asks two separate questions about an intervention. Did the outcome jump when it happened? Did its trend change afterwards? We fitted the design as a linear mixed-effects model, implemented in R and SAS:</p>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mo>⋅</mo><msub><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi></mrow><mi>i</mi></msub><mo>+</mo><mi>γ</mi><mo>⋅</mo><msub><mrow><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><mi>i</mi></msub><mo>+</mo><mi>δ</mi><mo>⋅</mo><msub><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mi>_</mi><mi>a</mi><mi>f</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>_</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><mi>i</mi></msub><mo>+</mo><mi>η</mi><mo>⋅</mo><msub><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>o</mi><mi>l</mi><mi>s</mi></mrow><mi>i</mi></msub><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i = \alpha + \beta\cdot \mathit{time}_i + \gamma\cdot \mathit{intervention}_i + \delta\cdot \mathit{time\_after\_intervention}_i + \eta\cdot \mathit{controls}_i + \varepsilon_i</annotation></semantics></math></div><span class="eq-no">(1)</span></div>
+<ul>
+  <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">\mathit{time}</annotation></semantics></math> counts months from the start to the end of the observation window. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math> is the underlying monthly trend.</li>
+  <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\mathit{intervention}</annotation></semantics></math> is 0 before adoption and 1 after. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is the immediate jump at adoption.</li>
+  <li><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mi>_</mi><mi>a</mi><mi>f</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>_</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>v</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\mathit{time\_after\_intervention}</annotation></semantics></math> counts months since adoption and is 0 before. <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math> is the change in slope, so the trend after adoption is <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\beta+\delta</annotation></semantics></math>.</li>
+  <li>The controls are the logarithms of the monthly number of developers and issues, together with project age in years.</li>
+  <li>Projects differ in many unmeasured ways, so <em>project_name</em> enters as a random effect; all other terms are fixed effects.</li>
+</ul>
+<p>We fitted one model for each research question.</p>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<div class="table-wrap">
+<table>
+  <caption>Effect of the ASFBot on general issue comments and comments with PRs and fixes (paper, Table 1)</caption>
+  <thead>
+    <tr><th></th><th colspan="2">Comments mentioning PRs and fixes (RQ1)</th><th colspan="2">General comment count (RQ2)</th></tr>
+    <tr><th>Term</th><th>Coefficient</th><th>Standard error</th><th>Coefficient</th><th>Standard error</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>intercept</td><td>0.2699*</td><td>0.3108</td><td>−0.3071</td><td>0.3008</td></tr>
+    <tr><td>intervention (1)</td><td>−0.1527*</td><td>0.07225</td><td>0.07045</td><td>0.07045</td></tr>
+    <tr><td>after_int</td><td>0.02089***</td><td>0.005010</td><td>−0.00312</td><td>0.005063</td></tr>
+    <tr><td>time</td><td>−0.00157***</td><td>0.000365</td><td>−0.00041</td><td>0.000243</td></tr>
+    <tr><td>log_no_devs</td><td>0.1291***</td><td>0.01948</td><td>0.2934***</td><td>0.02058</td></tr>
+    <tr><td>log_no_issues</td><td>0.2056***</td><td>0.01675</td><td>0.2061***</td><td>0.01289</td></tr>
+    <tr><td>years</td><td>−0.01700</td><td>0.02008</td><td>0.01941</td><td>0.01935</td></tr>
+  </tbody>
+</table>
+<p class="table-note">*** <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p&lt;0.001</annotation></semantics></math>, ** <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">p&lt;0.01</annotation></semantics></math>, * <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p&lt;0.05</annotation></semantics></math>. Values as printed in the paper.</p>
+</div>
+
+<h3>RQ1: comments mentioning pull requests and fixes</h3>
+<p>The median monthly number of these comments drops immediately at adoption (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>0.1527</mn></mrow><annotation encoding="application/x-tex">\gamma={-}0.1527</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p&lt;0.05</annotation></semantics></math>). Before adoption the series was declining (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo lspace="0em" rspace="0em">−</mo><mn>0.00157</mn></mrow><annotation encoding="application/x-tex">\beta={-}0.00157</annotation></semantics></math> per month, <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p&lt;0.001</annotation></semantics></math>). After adoption the slope changes by <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo lspace="0em" rspace="0em">+</mo><mn>0.02089</mn></mrow><annotation encoding="application/x-tex">\delta={+}0.02089</annotation></semantics></math> per month (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p&lt;0.001</annotation></semantics></math>), so the post-adoption trend is <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>+</mo><mi>δ</mi><mo>≈</mo><mn>0.019</mn></mrow><annotation encoding="application/x-tex">\beta+\delta\approx 0.019</annotation></semantics></math> per month: the decline reverses. As expected, more developers and more issues go with more such comments. The marginal and conditional <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math> of Nakagawa and Schielzeth are 0.113 and 0.442. The gap between them shows that much of the variation lies between projects. These results refute H1, which the Maven case had suggested.</p>
+
+<h3>RQ2: human comments overall</h3>
+<p>Neither the jump at adoption nor the change in trend is significant (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p&gt;0.05</annotation></semantics></math>), and the underlying time trend is not significant either. Only the controls explain the human comment rate: the number of contributing developers (0.2934) and of issues (0.2061) per month, both <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">p&lt;0.001</annotation></semantics></math>. The marginal and conditional <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math> are 0.334 and 0.403. These results refute H2. The increase seen in Maven is accounted for by more developers and more issues, not by the bot.</p>
+</section>
+
+<section id="interpretation">
+<h2>How to read the results</h2>
+<p>For RQ1, Maven alone gave insufficient evidence of an effect, yet across nine projects the bot had a considerable one. This fits the earlier observation that open-source projects join the ASF to benefit from its infrastructure. The study gives empirical support for one such benefit: with ASFBot present, developers can be more productive, because they no longer have to update JIRA issues by hand when a pull request is merged on GitHub.</p>
+<p>For RQ2, more developers took part in issue comments after adoption in the Maven case, but the mixed-effects model did not confirm a bot effect. The increase in comments was mostly explained by more developers or more issues. The length of developer discussions therefore appears unaffected by the information the bot provides. This contrasts with Wessel et al., who found that adopting pull-request bots reduces the number of comments on pull requests. One possible explanation is that links to pull requests and potential fixes act as auxiliary information with little influence on developer engagement. The bots Wessel et al. studied, by contrast, act inside the pull requests themselves.</p>
+<p>Projects can use these results to decide whether a bot that posts references to pull requests and fixes in issue comments is worth adopting. Analysing the reasons behind the observed human behaviour in more depth is left for future work.</p>
+</section>
+
+<section id="validity">
+<h2>Threats to validity</h2>
+<ul>
+  <li><strong>Construct validity.</strong> SmartSHARK gives no adoption date, so the date of the bot’s first issue comment stands in for it. Most bots were identified by regular expressions and manual review rather than by the machine-learning classifier.</li>
+  <li><strong>Internal validity.</strong> We removed projects with no comments in the selected window and projects affected by other bots. We had no data on whether ASFBot was disabled for some period within a project.</li>
+  <li><strong>External validity.</strong> The sample is nine ASF projects in which ASFBot is the only bot in the issue tracker. The effects may not carry over to projects where it works alongside other bots.</li>
+</ul>
+</section>

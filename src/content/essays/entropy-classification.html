@@ -1,0 +1,100 @@
+<div class="essay-summary">
+  <p class="summary-label">The paper in brief</p>
+  <ol>
+    <li>A loan becomes a non-performing asset (NPA) when interest or principal is overdue for more than 90 days. Banks want to know beforehand which loan applications are likely to end that way.</li>
+    <li>The paper builds a classifier with no fitted parameters. The training records are split into a non-defaulter pool and a defaulter pool, and the Shannon entropy of each attribute is computed within each pool.</li>
+    <li>A new application is added to each pool in turn. The class whose summed attribute entropy it disturbs least is the class it is assigned to.</li>
+    <li>On a loan dataset of 532,428 records, the paper reports 98.24% accuracy for this rule, against 71–87% for random forests, SVMs and decision trees.</li>
+  </ol>
+</div>
+
+<section id="problem">
+<h2>The problem</h2>
+<p>Asset quality is one of the main indicators of a healthy banking system, and its deterioration shows up as non-performing assets. Under the Reserve Bank of India’s definition, an asset becomes an NPA if interest or an instalment of principal remains overdue for more than 90 days. NPAs are then graded by how long they have persisted:</p>
+<ul>
+  <li><strong>substandard</strong>: an NPA for at most 12 months;</li>
+  <li><strong>doubtful</strong>: in the substandard category for 12 months;</li>
+  <li><strong>loss asset</strong>: recognised as a loss by the bank or its auditors but not yet written off in full.</li>
+</ul>
+<p>In March 2019, gross NPAs in India stood at 9.3% of loans. The paper argues that this share can be brought down if the bank can predict, at the time of the decision, which loans will become NPAs, and so decide which loans to grant and which to reject.</p>
+</section>
+
+<section id="entropy">
+<h2>Entropy as the basis of a classifier</h2>
+<p>For a variable taking values <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v\in V</annotation></semantics></math>, Shannon entropy measures the average uncertainty of the variable, in bits:</p>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow></munder><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><msub><mrow><mi>log</mi><mo lspace="0" rspace="0.1667em">⁡</mo></mrow><mn>2</mn></msub><mi>P</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">H(V) = -\sum_{v\in V}P(v)\log_2 P(v).</annotation></semantics></math></div><span class="eq-no">(1)</span></div>
+<p>A completely homogeneous sample has entropy zero. A binary variable split evenly has entropy one. The classifier rests on one idea: a record that resembles the members of a class barely changes the entropy of that class when it is added. A record that does not resemble them is anomalous with respect to the class, and adding it changes the entropy more.</p>
+</section>
+
+<section id="method">
+<h2>The method</h2>
+<h3>Divide</h3>
+<p>The dataset is heavily imbalanced: 406,601 defaulter records against 125,827 non-defaulter records. Training a conventional classifier on it would risk overfitting to the majority class, and resampling to equal sizes would discard data. The paper therefore splits the records by outcome into two pools: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">C^+</annotation></semantics></math> (non-defaulters) and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">C^-</annotation></semantics></math> (defaulters). Each pool is internally homogeneous in its outcome. By analogy with the assumption behind Boltzmann entropy that all molecules of a gas share the same state of randomness, every record within a pool is treated as equally likely to occur.</p>
+
+<h3>Local entropy and the reference metric</h3>
+<p>After preprocessing, each pool has 88 attributes. Each attribute is treated as independent of the others, and its Shannon entropy is computed within the pool:</p>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mrow><mi>log</mi><mo lspace="0" rspace="0.1667em">⁡</mo></mrow><mi>b</mi></msub><mi>p</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">H(X) = -\sum_{i=1}^{n}p(x_i)\log_b p(x_i).</annotation></semantics></math></div><span class="eq-no">(2)</span></div>
+<p>This gives the local entropies <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>μ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\mu_1,\dots,\mu_n</annotation></semantics></math> of the pool. Because the attributes are treated as independent, their entropies are summed into the <em>reference entropy metric</em>:</p>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>α</mi><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>μ</mi><mi>n</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\alpha = \mu_1+\mu_2+\dots+\mu_n.</annotation></semantics></math></div><span class="eq-no">(3)</span></div>
+<p>There are two such sums, one for <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">C^+</annotation></semantics></math> and one for <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">C^-</annotation></semantics></math>.</p>
+
+<h3>Global entropy and the final metric</h3>
+<p>To classify a new record, it is inserted into a pool, and each attribute’s entropy is recomputed with the record included. These are the global entropies <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Ω</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi mathvariant="normal">Ω</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Omega_1,\dots,\Omega_n</annotation></semantics></math>, and their sum is the <em>final entropy metric</em>:</p>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi mathvariant="normal">Ω</mi><mn>1</mn></msub><mo>+</mo><msub><mi mathvariant="normal">Ω</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi mathvariant="normal">Ω</mi><mi>n</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\beta = \Omega_1+\Omega_2+\dots+\Omega_n.</annotation></semantics></math></div><span class="eq-no">(4)</span></div>
+
+<h3>The decision: difference of entropy metrics</h3>
+<div class="eq"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">M</mi></mrow><mo>=</mo><mi>α</mi><mo>−</mo><mi>β</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mathrm{DEM} = \alpha-\beta.</annotation></semantics></math></div><span class="eq-no">(5)</span></div>
+<p>If the DEM is positive, so that adding the record does not raise the pool’s entropy, the record belongs to that class. If it is negative (<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>&gt;</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\beta&gt;\alpha</annotation></semantics></math>), it belongs to the other class. The paper’s intuition: a non-defaulter added to the non-defaulter pool raises its entropy only slightly, but added to the defaulter pool it changes the entropy significantly, and vice versa.</p>
+
+<figure class="paper-figure">
+  <a href="/figures/essays/entropy-dem.webp"><img src="/figures/essays/entropy-dem.webp" width="1081" height="235" loading="lazy" alt="Notebook output: a positive sample added to the negative pool gives reference entropy 50.6816, final entropy 50.6839 and difference minus 0.0023; added to the positive pool it gives 49.4472, 49.4470 and plus 0.000135."></a>
+  <figcaption><b>DEM calculation and classification of data.</b> The same non-defaulter record is inserted into the defaulter pool (DEM <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mo>−</mo><mn>0.0023</mn></mrow><annotation encoding="application/x-tex">\approx-0.0023</annotation></semantics></math>) and into the non-defaulter pool (DEM <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mo>+</mo><mn>0.00014</mn></mrow><annotation encoding="application/x-tex">\approx+0.00014</annotation></semantics></math>). Paper, Fig. 2. <a href="https://arxiv.org/pdf/2004.14418#page=6">Source</a></figcaption>
+</figure>
+<p>Figure 2 shows the rule at work. When a non-defaulter record is added to the defaulter pool, the summed entropy rises from 50.6816 to 50.6839, so the DEM is negative. When the same record is added to the non-defaulter pool, the sum falls slightly, from 49.4472 to 49.4470, so the DEM is positive. The record is assigned to the non-defaulter class. The differences are small in absolute terms, because one record is added to a pool of tens or hundreds of thousands. The decision depends on their sign.</p>
+
+<figure class="paper-figure narrow">
+  <a href="/figures/essays/entropy-procedure.webp"><img src="/figures/essays/entropy-procedure.webp" width="686" height="883" loading="lazy" alt="Flow chart: the bank's loan dataset is preprocessed into training and testing data; each test record is added to the positive and negative pools, the entropy change in each is computed, and the loan is rejected if the change in the positive pool greatly exceeds that in the negative pool, otherwise sanctioned."></a>
+  <figcaption><b>Overview of procedure.</b> Paper, Figure 3. <a href="https://arxiv.org/pdf/2004.14418#page=6">Source</a></figcaption>
+</figure>
+</section>
+
+<section id="data">
+<h2>The data</h2>
+<p>The dataset is a public loan-defaulter dataset on GitHub with 532,428 records and 45 columns: 406,601 defaulters and 125,827 non-defaulters. Of its 22,894,404 entries, more than 1,707,837 were missing and had to be filled.</p>
+<p>The entropy of an attribute is computed from the frequencies of its values, so every attribute had to become categorical:</p>
+<ul>
+  <li>Numerical columns were binned relative to their maximum into four bands: below 25%, 25–50%, 50–75% and above 75% of the maximum value.</li>
+  <li>Categorical columns such as loan purpose, grade, home ownership, term and employment length were one-hot encoded.</li>
+  <li>The free-text description of the reason for the loan was replaced by a binary sentiment score. The score came from a linear support vector classifier built with spaCy, which had 94.765% accuracy.</li>
+  <li>Columns such as sub-grade and occupation title were dropped.</li>
+</ul>
+<p>The final dataset has 532,428 rows and 88 columns.</p>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<p>The entropy classifier predicts one record at a time against the two pools, so the imbalance between the classes did not affect it. The conventional classifiers were trained on balanced data instead: the defaulter records were about four times as numerous as the non-defaulters, so the paper built four datasets of equal size and reports each classifier’s accuracy across them as a range.</p>
+<div class="table-wrap">
+<table>
+  <caption>Comparison of accuracies of various models (paper, Table 1)</caption>
+  <thead><tr><th>Classifier</th><th>Accuracy</th></tr></thead>
+  <tbody>
+    <tr><td>Entropy-based classifier (proposed)</td><td>98.24%</td></tr>
+    <tr><td>Random forest</td><td>82%–87%</td></tr>
+    <tr><td>SVM</td><td>72%–74%</td></tr>
+    <tr><td>Kernel SVM</td><td>71%–74%</td></tr>
+    <tr><td>Decision trees</td><td>77%–81%</td></tr>
+  </tbody>
+</table>
+</div>
+<figure class="paper-figure narrow">
+  <a href="/figures/essays/entropy-accuracy.webp"><img src="/figures/essays/entropy-accuracy.webp" width="461" height="288" loading="lazy" alt="Bar chart of accuracy for the entropy classifier, random forest, linear SVC, kernel SVM and decision trees; the entropy bar is highest at about 98."></a>
+  <figcaption><b>Comparison of accuracy of different classifiers.</b> Paper, Figure 4. <a href="https://arxiv.org/pdf/2004.14418#page=8">Source</a></figcaption>
+</figure>
+<p>The paper also plots the entropy of every attribute within each class (Figures 5 and 6). Besides driving the classifier, these per-attribute entropies show how much each attribute varies within each class, which the paper presents as an additional output useful for loan decisions.</p>
+</section>
+
+<section id="scope">
+<h2>What the results cover</h2>
+<p>The comparison reports accuracy alone, on one dataset. The paper does not report precision, recall or a confusion matrix, so it does not show how the errors divide between rejected good borrowers and accepted defaulters, which matter differently to a bank. It also does not describe how the records used to test the entropy classifier were separated from the pools they were compared against. The baselines were evaluated on balanced subsets, while the entropy classifier was evaluated record by record, so the accuracies were not measured under identical conditions. The rule assumes that the 88 attributes are independent, so that their entropies can be added. Whether the rule would hold up in deployment, and how it would treat different groups of borrowers, would need evaluations of their own.</p>
+</section>

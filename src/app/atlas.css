@@ -955,3 +955,8 @@ p .brand-logo, a > .brand-logo:not(.brand-row img), figcaption .brand-logo {
     overflow-y: auto;
   }
 }
+
+/* Chromium ignores MathML columnalign: left-align cases and aligned blocks. */
+.essay-body mtable[columnalign^="left"] > mtr > mtd { text-align: left; }
+.essay-body mtable[columnalign^="right"] > mtr > mtd:nth-child(odd) { text-align: right; }
+.essay-body mtable[columnalign^="right"] > mtr > mtd:nth-child(even) { text-align: left; }

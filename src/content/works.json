@@ -7,33 +7,8 @@
     "year": "2026",
     "status": "Conference paper",
     "authors": "Ambarish Moharil",
-    "question": "What can a sequence of training checkpoints reveal that a single trained network conceals?",
-    "sections": [
-      [
-        "What a checkpoint records",
-        "A checkpoint saves the network’s parameters at one moment in training. I turn each checkpoint into a graph. A connection becomes an edge carrying its signed weight. A sequence of these graphs shows how the weights change.\n\nA hidden neuron has no fixed identity in this description. We can exchange two hidden neurons, adjust the next layer accordingly, and get the same network function. A distance between neurons should respect that freedom."
-      ],
-      [
-        "How the graph preserves those identities",
-        "The graph records the layer and type of each node. It identifies bias nodes separately. For each node I include standardised measures of signed and absolute connection strength.\n\nIf we relabel hidden neurons, their representations move with them. Inputs and outputs retain their identities. The model also distinguishes the current checkpoint from earlier checkpoints. Its representation is invariant to the order in which the group of past checkpoints is presented."
-      ],
-      [
-        "How distances are learned",
-        "I place the nodes in a Poincaré ball, a model of hyperbolic space. An attention mechanism combines information from neighbouring nodes. A recurrent update changes the attention kernels as training proceeds.\n\nA decoder uses the distance between two nodes to model the magnitude of their connecting weight. It models the sign separately. Optimisation within the ball then refines the node positions. Figure 2 displays a two-dimensional projection of the ten-dimensional embedding."
-      ],
-      [
-        "Can the training trace identify an image?",
-        "For this test, a multilayer perceptron (MLP) is trained to represent a single image. A separate classifier receives the network’s checkpoints. Its task is to identify the image class without seeing the pixels.\n\nThe split is by image. With checkpoint information pooled across the trace, held-out accuracy reached 95.60 ± 0.18% on MNIST and 80.72 ± 0.29% on Fashion-MNIST. The uncertainties are standard errors. Table 1 gives the comparison."
-      ],
-      [
-        "What information survives?",
-        "A second task asked how well the representation could rank networks by generalisation performance. The reported rank correlation, Kendall’s τ, was 0.846 ± 0.004.\n\nThe representation captures relationships across the network while losing some fine detail in the weight tensors. The MLP tests show that enough information survives for these prediction tasks. Transfer to another architecture still needs a construction and a test of its own."
-      ],
-      [
-        "How this relates to the other studies",
-        "The weight-space study looks at one array at different scales. Here I follow a network through time. The later path-flow study follows a different object: a complete route from input to output."
-      ]
-    ],
+    "question": "Can the trajectory of a network’s parameter graphs through training, embedded in hyperbolic space, carry information that a single checkpoint does not?",
+    "sections": [],
     "links": [
       [
         "ICLR 2026 proceedings and supplement",
@@ -42,13 +17,17 @@
       [
         "Read the conference paper",
         "https://openreview.net/pdf/367778e9c3d6c3c10b58d40d06933c727ff44f5f.pdf"
+      ],
+      [
+        "arXiv version",
+        "https://arxiv.org/abs/2610.03000"
       ]
     ],
     "related": [
       "weight-spaces",
       "path-flow"
     ],
-    "source": "ICLR 2026 proceedings and supplement",
+    "source": "Moharil, ICLR 2026 (arXiv:2610.03000). The essay follows the method (§3, Equations 1–14), the three experiments and Tables 1–3 (§4), the discussion (§5), and Appendices E and J (Figures 3–4, Table 8). Figures, equations and tables are reproduced from the paper.",
     "maturity": "Published"
   },
   {
@@ -59,21 +38,8 @@
     "year": "2025",
     "status": "Workshop paper",
     "authors": "Ambarish Moharil, Indika Kumara, Damian Andrew Tamburri, Majid Mohammadi and Willem-Jan van den Heuvel",
-    "question": "What structure in a layer survives a change in the scale at which its weights are examined?",
-    "sections": [
-      [
-        "Looking at a weight array at different scales",
-        "We divide the grid of positions in a weight array into boxes. We repeat the count at successive integer scales to see how the result changes with resolution. The paper also examines how this construction behaves when equivalent network parameters are relabelled."
-      ],
-      [
-        "Why the edges of the grid matter",
-        "The integer index k counts recursive dilations by a factor λ. For a two-dimensional grid that tiles exactly, the box count grows as λ²ᵏ.\n\nA real layer need not divide evenly into the chosen blocks. The leftover boundary cells affect the count. They can therefore change the slope we estimate from a finite range of log scales."
-      ],
-      [
-        "Reading a layer estimate",
-        "We examined ResNet-18, VGG-16 and a custom convolutional network on CIFAR-10. Figure 1 compares fully connected layers across architectures. It also compares convolutional layers within ResNet-18.\n\nFor the ResNet classifier, the estimate is about 2.00 at λ = 5 and 2.18 at λ = 7. Both describe the same layer. To interpret either number, a reader needs the scale range and the rule used to divide the grid.\n\nThese measurements describe the indexed weight arrays at the scales examined. A different estimate alone establishes no change in the function computed by the network. Other architectures need measurements of their own."
-      ]
-    ],
+    "question": "What does a layer’s weight array look like when it is cut into blocks at successively finer integer scales, and which weight-space symmetries does that operation respect?",
+    "sections": [],
     "links": [
       [
         "ICLR 2025 Weight Space Learning workshop programme",
@@ -88,7 +54,7 @@
       "scale-diagnostics",
       "temporal-geometry"
     ],
-    "source": "ICLR 2025 Weight Space Learning workshop programme",
+    "source": "Moharil, Kumara, Tamburri, Mohammadi and van den Heuvel, ICLR 2025 Workshop on Neural Network Weights as a New Data Modality (arXiv:2503.14298). The essay follows §§2 and 4–7, Theorems 7–8, Propositions 9–11, Algorithms 1–2 and Figures 1–2. Figures and formal statements are reproduced from the paper.",
     "maturity": "Published"
   },
   {
@@ -167,13 +133,8 @@
     "year": "2024",
     "status": "Preprint",
     "authors": "Ambarish Moharil, Damian Tamburri, Indika Kumara, Willem-Jan Van Den Heuvel and Alireza Azarfar",
-    "question": "How might observations at several scales help characterise a network during training?",
-    "sections": [
-      [
-        "What the preprint proposes",
-        "We propose measuring fractal dimension and roughness to track network structure during training. The question is whether measurements at several scales reveal a change that one resolution would miss.\n\nThe later weight-space paper develops a specific rule for changing scale. It tests that rule on trained convolutional networks."
-      ]
-    ],
+    "question": "Can a network’s weight matrices, cut into segments at several admissible scales and linked by kernel-weighted edges, give a multi-scale representation of its nonlinear interactions?",
+    "sections": [],
     "links": [
       [
         "arXiv preprint",
@@ -183,7 +144,7 @@
     "related": [
       "weight-spaces"
     ],
-    "source": "arXiv preprint",
+    "source": "Moharil, Tamburri, Kumara, van den Heuvel and Azarfar, arXiv:2407.09585 (2024). The essay follows §§1–4, Equations 1–4 and Figures 1–3. Figures and equations are reproduced from the preprint.",
     "maturity": "Public preprint"
   },
   {
@@ -310,25 +271,8 @@
     "year": "2022",
     "status": "Conference paper",
     "authors": "A. Moharil, D. S. Orlov, S. Jameel, T. Trouwen, N. W. Cassee and A. Serebrenik",
-    "question": "How does the introduction of a bot between development platforms relate to human commenting?",
-    "sections": [
-      [
-        "What work does a bot take over?",
-        "An Apache developer merges a change on GitHub. Colleagues following the issue in JIRA need to hear about it. ASFBot carries the update between the two systems.\n\nA developer might stop posting links by hand and still spend just as long discussing a fix. We therefore counted comments mentioning pull requests or fixes separately from human comments overall."
-      ],
-      [
-        "From Maven to nine projects",
-        "An initial look at Maven suggested that human comments increased after adoption. We used SmartSHARK to examine nine Apache projects with a year of activity on either side of adoption.\n\nWe selected projects with no other identified issue-tracker bot. Including other automated accounts could mix generated messages into the human behaviour we wanted to measure."
-      ],
-      [
-        "What happened at adoption?",
-        "We asked two questions. Was there an immediate change when the bot arrived? Did the monthly trend change afterwards? A mixed-effects regression allowed projects to differ and accounted for active developers and issue counts.\n\nFor comments mentioning pull requests or fixes, the monthly median per issue dropped at adoption. The previous downward trend then reversed.\n\nFor human comments overall, the main study detected no significant adoption effect."
-      ],
-      [
-        "What comment counts leave open",
-        "A project can delegate an update while its broader conversation carries on. Counts alone cannot tell us whether developers saved time, improved a discussion or moved it elsewhere. Our sample also leaves open what happens when several bots work together."
-      ]
-    ],
+    "question": "Does ASFBot, which posts pull-request updates to JIRA issues, change how often people comment in the issue trackers of Apache projects?",
+    "sections": [],
     "links": [
       [
         "MSR 2022 · institutional record and paper",
@@ -340,7 +284,7 @@
       ]
     ],
     "related": [],
-    "source": "Moharil, Orlov, Jameel, Trouwen, Cassee and Serebrenik, MSR 2022. See §§2–3, Table 1 and §5.",
+    "source": "Moharil, Orlov, Jameel, Trouwen, Cassee and Serebrenik, MSR 2022 (DOI 10.1145/3524842.3528528). The essay follows the paper’s research questions (§1), the exploratory Maven study and Figures 1–2 (§2), the data and regression discontinuity design, Equation 1 and Table 1 (§3), and the discussion and threats to validity (§§5–6). Figures, the model and the table are reproduced from the paper.",
     "maturity": "Published"
   },
   {
@@ -562,74 +506,6 @@
     "lead": "Imagine a machine that promises to print every arithmetic proof I could ever give. Gödel’s incompleteness theorem tells us something precise about such a machine. What would it take to draw a conclusion about me?"
   },
   {
-    "slug": "narrative-worlds",
-    "domain": "writing",
-    "label": "Narrative worlds",
-    "title": "Consistency in a changing narrative world",
-    "year": "",
-    "status": "Exploratory formulation",
-    "authors": "Ambarish Moharil",
-    "question": "How could a writer spot a contradiction after revising an earlier event?",
-    "sections": [
-      [
-        "The decision on Monday night",
-        "Three chapters later, a councillor acts on the news on Monday night. After the revision, the messenger is still on the road when the councillor makes the decision.\n\nEach scene makes sense on its own. Read together, they raise a question. Who told the councillor?"
-      ],
-      [
-        "When an event happens and when we hear about it",
-        "The novelist can put the council meeting in the last chapter. It still happened on Monday. A reader can learn about it on the last page while the councillor must have had a reason to act that night.\n\nI would begin a model of the story by tracing just one letter. Who wrote it? Who carried it? Who read it before the meeting? A messenger can hold a sealed letter all day without knowing what it says."
-      ],
-      [
-        "A note the writer can act on",
-        "I would want the model to leave a note like this. “The councillor acts on the news on Monday. The earliest source I can trace arrives on Tuesday.”\n\nThe writer could move the meeting. They could add a second informant. Or they might keep the discrepancy deliberately. If the councillor claims that the messenger told them on Monday, the reader now has a reason to suspect a lie."
-      ],
-      [
-        "What remains the writer’s choice",
-        "I would test this idea on a small fictional world. Can the writer inspect the chain of events? Can they point to a conversation the model overlooked?\n\nEven a perfect timeline leaves many endings open. It can tell a writer what the councillor could have known. The writer still decides what the councillor does with that knowledge."
-      ]
-    ],
-    "links": [],
-    "related": [],
-    "source": "Exploratory essay developed from the author’s working inventory, entries 52–55 on formal narrative worlds, character arcs and consistency. The messenger example illustrates the proposal.",
-    "maturity": "Exploratory",
-    "essayTitle": "What holds a fictional world together?",
-    "lead": "A messenger brings news to a city on Monday. In a later draft, the novelist moves the arrival to Tuesday. Which other scenes now need a second look?"
-  },
-  {
-    "slug": "boundary-inference",
-    "domain": "writing",
-    "label": "Boundary-constrained inference",
-    "title": "What lies outside a model’s inference space?",
-    "year": "",
-    "status": "Exploratory formulation",
-    "authors": "Ambarish Moharil",
-    "question": "When a model cannot express an answer, what part of the system imposed the restriction?",
-    "sections": [
-      [
-        "A connection the planner missed",
-        "Suppose I can leave after 9 am. The ferry leaves at noon. There is no direct train to the harbour.\n\nThere is a train at 9:15 that gets me to a junction at 10. From there, a second train reaches the harbour at 11:30. I can make the ferry.\n\nA planner set to “direct trains only” could search all morning and still miss that journey. Its search was complete for direct trains. My question allowed a change."
-      ],
-      [
-        "Three questions to ask about an empty result",
-        "Could I state my question? If the planner has no field for the arrival deadline, I can ask for trains to the harbour. I still have to check the ferry time myself.\n\nCould the planner describe a valid answer? If it accepts the deadline but lists only direct trains, my two-train journey lies outside its options.\n\nDid it finish checking those options? A planner might allow changes and still run out of time before it checks the junction. Here, letting the search continue could help.\n\nOnly if the timetable covers the journeys I allow, the planner applies my constraints correctly, and it rules out every eligible journey can I conclude that none works on that timetable."
-      ],
-      [
-        "Using the deadline during the search",
-        "A deadline can help before a search is over. Suppose another train reaches the junction at 11:45. If every onward service arrives after noon, the planner can stop exploring that branch.\n\nThis is where the analogy with mathematical physics enters. An initial-value problem gives a starting state and a rule for how it evolves. A boundary-value problem asks for a solution that satisfies conditions at different points. The ferry example borrows one idea from the latter. A condition at the destination can help us judge a choice made earlier."
-      ],
-      [
-        "How I would test the idea",
-        "I would start with a small timetable and list every journey that meets the deadline. That list gives me an answer key. I would include a day when no journey works.\n\nBoth planners would get the same timetable, the same rules about changes and the same search budget. One would check the deadline only after constructing a journey. The other could use it to eliminate branches along the way.\n\nI would record which valid journeys each planner found, how many connections it examined, and whether it finished before its budget expired.\n\nOn a day with a valid connection, the answer key lets me find out why a planner missed it. On a day with no connection, I can ask whether the planner actually established that fact before it stopped. That distinction is what I want to test."
-      ]
-    ],
-    "links": [],
-    "related": [],
-    "source": "Exploratory essay developed from the author’s working inventory, entries 40–43 on initial conditions, boundary conditions and possible reasoning trajectories. The timetable is an illustrative case.",
-    "maturity": "Exploratory",
-    "essayTitle": "When does a failed search rule out an answer?",
-    "lead": "A journey planner says it found no train to the harbour before the last ferry. Can I conclude that I can’t get there? That depends on which journeys the planner checked."
-  },
-  {
     "slug": "entropy-classification",
     "domain": "methods",
     "label": "Entropy-based classification",
@@ -637,21 +513,16 @@
     "year": "2020",
     "status": "Preprint",
     "authors": "Ambarish Moharil, Nikhil Sonavane, Chirag Kedia and Mansimran Singh Anand",
-    "question": "How can local and global entropy enter a classification rule for loan records?",
-    "sections": [
-      [
-        "Testing an entropy-based rule",
-        "The preprint uses local and global Shannon entropy to construct a classifier for loan records. It compares the rule with existing methods on the study dataset.\n\nHow accurately the rule would work in deployment, and how fairly it would treat borrowers, would require separate evaluations."
-      ]
-    ],
+    "question": "Can a loan application be classified by whether adding it to the defaulter or the non-defaulter records raises their summed attribute entropy?",
+    "sections": [],
     "links": [
       [
-        "arXiv author record",
+        "arXiv preprint",
         "https://arxiv.org/abs/2004.14418"
       ]
     ],
     "related": [],
-    "source": "arXiv:2004.14418",
+    "source": "Moharil, Sonavane, Kedia and Anand, arXiv:2004.14418 (2020). The essay follows §§2–6, Equations 1–5, Figures 2–4 and Table 1. Figures and the table are reproduced from the preprint.",
     "maturity": "Public preprint"
   }
 ]

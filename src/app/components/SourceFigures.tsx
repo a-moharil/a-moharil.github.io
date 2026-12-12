@@ -22,14 +22,6 @@ const figures: Record<string, [string, string, string, string][]> = {
       "https://proceedings.iclr.cc/paper_files/paper/2026/file/86d70cc74581ba2d110f57526ebf2473-Paper-Conference.pdf#page=10",
     ],
   ],
-  "automation-demand": [
-    [
-      "coverage-wedge",
-      "Coverage under competitive and cooperative choice",
-      "Parameter-space solutions for the difference in mean coverage. The panels vary cost savings, demand loss and income replacement against firm count. These are model solutions. Moharil, June 2026, Figure 2, p. 23.",
-      "/papers/automation-demand.pdf#page=23",
-    ],
-  ],
 };
 export function SourceFigures({ slug }: { slug: string }) {
   return (

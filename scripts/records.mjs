@@ -48,7 +48,16 @@ for (const w of works) {
     "source",
   ])
     assert.ok(w[f], w.slug + ": " + f);
-  assert.ok(w.sections.length);
+  const essay = "src/content/essays/" + w.slug + ".html";
+  if (fs.existsSync(essay)) {
+    const html = fs.readFileSync(essay, "utf8");
+    const ids = [...html.matchAll(/<section id="([^"]+)">\s*<h2>/g)].map((m) => m[1]);
+    assert.ok(ids.length, essay + ": no <section id> with an <h2>");
+    assert.equal(new Set(ids).size, ids.length, essay + ": duplicate section ids");
+    for (const [, src] of html.matchAll(/(?:src|href)="(\/(?:figures|papers)\/[^"#]+)/g))
+      assert.ok(fs.existsSync("dist" + src), essay + ": missing " + src);
+    assert.doesNotMatch(html, /\\\(|\$\$/, essay + ": unrendered LaTeX");
+  } else assert.ok(w.sections.length, w.slug + ": sections");
   for (const [, url] of w.links) {
     if (url.startsWith("/papers/")) assert.ok(fs.existsSync("dist" + url));
     else assert.equal(new URL(url).protocol, "https:");

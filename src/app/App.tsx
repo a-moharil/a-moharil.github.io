@@ -8,6 +8,7 @@ import { Archive, WorkList } from "./components/Archive";
 import { Opening } from "./components/Opening";
 import { PathEquation, SourceFigures } from "./components/SourceFigures";
 import pages from "../content/pages.json";
+import { EssayBody, essayBody, essayContents } from "./components/Essay";
 
 import "./atlas.css";
 
@@ -179,6 +180,10 @@ function PathDemo() {
 }
 
 function Record({ work: w }: { work: Work }) {
+  const body = essayBody(w.slug);
+  const contents: [string, string][] = body
+    ? essayContents(body)
+    : w.sections.map(([t], i) => ["part-" + i, t.split(" · ")[0]]);
   return (
     <article className="record">
       <a
@@ -199,16 +204,17 @@ function Record({ work: w }: { work: Work }) {
       <div className="reader">
         <aside>
           <small>{w.domain === "writing" ? "In this essay" : "In this record"}</small>
-          {w.sections.map(([t], i) => (
-            <a href={"#part-" + i} key={t}>
-              {t.split(" · ")[0]}
+          {contents.map(([id, t]) => (
+            <a href={"#" + id} key={id}>
+              {t}
             </a>
           ))}
           <a href="#sources">Evidence</a>
         </aside>
         <div>
           {!w.essayTitle && <h2 className="question">{w.question}</h2>}
-          {w.sections.map(([t, p], i) => (
+          {body && <EssayBody html={body} />}
+          {!body && w.sections.map(([t, p], i) => (
             <div className="passage" key={t} id={"part-" + i}>
               {w.essayTitle ? <h2 className="essay-section-title">{t}</h2> : <h3>{t}</h3>}
               {p.split(/\n\s*\n/).map((paragraph, n) => <p key={n}><NamedText text={paragraph} /></p>)}
@@ -223,7 +229,7 @@ function Record({ work: w }: { work: Work }) {
               <ConditionalDemo />
             </>
           )}
-          <SourceFigures slug={w.slug} />
+          {!body && <SourceFigures slug={w.slug} />}
           <div className="sources" id="sources">
             {w.essayTitle && <p><cite>{w.title}</cite></p>}
             <p><NamedText text={w.source} /></p>

@@ -462,28 +462,7 @@
     "status": "Authored working paper",
     "authors": "Ambarish Moharil",
     "question": "When AI covers a task, how much worker income is actually displaced?",
-    "sections": [
-      [
-        "One shift, two offices",
-        "Imagine two offices that use AI to draft reports. In one, staff spend the hours they save checking difficult cases. In the other, the firm drops a paid shift.\n\nThe same share of tasks now involves AI in both offices. Only the second office has cut paid hours. Counting AI-assisted tasks misses that difference."
-      ],
-      [
-        "How much labour does a task lose?",
-        "Falk and Tsoukalas’s model of the AI layoff trap ties automation to labour displacement. My paper separates two decisions. How much work does AI reach? How much labour does it replace in the tasks it reaches?\n\nI call the first quantity coverage and the second depth. Suppose AI reaches half the tasks and replaces one fifth of the labour in each of those tasks. In the model, it displaces one tenth of the original labour requirement. I call that worker-equivalent displacement.\n\nThere is a further question about income. A worker who moves into another paid role may retain much of their spending power."
-      ],
-      [
-        "Who bears the lost sales?",
-        "Suppose households spend less after their paid work is cut. Some of the lost sales fall on the firm that cut the shift. Other firms lose customers too. A manager weighing the cost of the decision has little reason to count a sale lost at someone else’s shop.\n\nThe model puts a size on that spillover. Let δ be displacement depth. Let ℓ be the sector’s lost demand per worker-equivalent displaced. An extra unit of coverage then costs the sector ℓδ in demand.\n\nIf the adopting firm earns a share θ of sector revenue, it bears ℓδθ of that loss. The other firms bear the rest, ℓδ(1 − θ).\n\nWhen paid labour stays in place, δ is zero and this channel of lost demand disappears. With full replacement and N equally sized firms, the loss to the others is ℓ(1 − 1/N). That recovers the original model’s result. Firms may still have a separate incentive to adopt AI to improve output or win market share."
-      ],
-      [
-        "What the model predicts",
-        "I compare the choices firms make independently with the choices they would make if they counted lost sales across the sector. Figures 2 and 3 track both coverage and displacement.\n\nIn some model settings, competition leads firms to use AI in many more tasks than they would jointly choose, with little extra displacement. In others, it pushes firms towards designs that replace more labour. To judge which setting fits a real sector, we need evidence on wages, reassignment, spending and market shares."
-      ],
-      [
-        "What would a policy act on?",
-        "A tax on every AI-assisted task would treat the two offices alike. A charge tied to displacement would distinguish them. Wage insurance would intervene later, when the worker’s income falls. Profit sharing offers another way for gains to reach households.\n\nWhen a firm says AI now does half its work, I want to know what happened to the people who did that work last week. What are they doing on Monday, and what income goes home with them?"
-      ]
-    ],
+    "sections": [],
     "links": [
       [
         "Full authored report · 10 June 2026",
@@ -491,10 +470,10 @@
       ]
     ],
     "related": [],
-    "source": "Author’s working paper, 10 June 2026. §§2–3 derive the model and compare equilibria. Figures 2–4 and §4 examine the consequences and instruments.",
+    "source": "Author’s working paper, 10 June 2026. The essay follows §§1–4: the baseline model (§2.1), coverage and displacement depth (§§2.2–2.3), the equilibrium wedges (§3) and the policy analysis (§4, Table 2). Figures are reproduced from the report.",
     "maturity": "Dated author report",
     "essayTitle": "When AI goes to work, who buys what it makes?",
-    "lead": "A firm saves money when it cuts a shift. The workers on that shift also buy things. If their income falls, where do the lost sales show up?"
+    "lead": "A firm saves money when it cuts a shift. The workers on that shift also buy things. If their income falls, where do the lost sales show up, and what should a policy charge for?"
   },
   {
     "slug": "continental-charter",
@@ -505,24 +484,7 @@
     "status": "Institutional proposal",
     "authors": "Ambarish Moharil",
     "question": "Which institutions could support regional cooperation among states with different security alignments?",
-    "sections": [
-      [
-        "Who can promise access to a port?",
-        "Imagine that the port needs a larger terminal. The coastal state controls the harbour. Its inland neighbour needs the terminal and a railway across the border.\n\nBoth stand to gain. But once the inland state has paid its share, what happens if the coastal state closes the port? An agreement has to answer that question before either government can judge the investment."
-      ],
-      [
-        "Two institutions with different jobs",
-        "In the Continental Convergence Charter, I propose a Port Infrastructure Commission to coordinate access and planning and handle disputes. If a ship is turned away, the inland state needs somewhere to take its complaint.\n\nI also propose a Stabilization and Infrastructure Fund. It would bring together national contributions, development finance and private capital. The parties would still have to agree on who pays a cost overrun and how to divide the revenue."
-      ],
-      [
-        "What can a smaller member refuse?",
-        "The charter is a proposal for a voluntary, non-military forum. Countries in the Balkans, the Baltic region and Eastern Europe could cooperate on a project while retaining their own security alignments. The commitments to sovereign equality and non-aggression draw on the UN Charter and the Helsinki Final Act.\n\nASEAN’s use of consultation illustrates a trade-off. A small member needs the power to refuse an unfavourable deal. The same power allows a member to delay a project the others support. A narrow remit and an agreed way to mediate disputes would matter in practice."
-      ],
-      [
-        "The first test",
-        "I propose beginning with a founding convention and ratification. A provisional secretariat would then oversee pilot projects. A smaller state could see how one agreement worked before committing to another.\n\nDid freight keep moving when relations worsened? Was revenue shared as agreed? Did the weaker party get a hearing?\n\nMy conjecture is that a continuing economic relationship can give both governments a reason to exercise restraint. It can also give the stronger government leverage. The first costly disagreement would help us see which effect was at work."
-      ]
-    ],
+    "sections": [],
     "links": [
       [
         "Full authored proposal · June 2025",
@@ -530,7 +492,7 @@
       ]
     ],
     "related": [],
-    "source": "Author’s proposed charter, June 2025. See the executive summary, institutional design, §8 on ports and finance, and the implementation roadmap.",
+    "source": "Author’s proposed charter, June 2025. The essay follows the review of regional architecture (Ch. 2), the theoretical foundations and institutional design (Chs. 3–4), the security dilemma (Ch. 7), port governance and finance (Ch. 8), anticipated objections (Ch. 9) and the roadmap (Ch. 10). Figure 1 is reproduced from the proposal.",
     "maturity": "Dated author proposal",
     "essayTitle": "How much do neighbours have to agree on?",
     "lead": "Two neighbouring countries want to move freight through the same port. They disagree about security. What would they have to agree on for a single shipment to get through?"
@@ -545,41 +507,8 @@
     "authors": "Ambarish Moharil",
     "maturity": "December 2026 manuscript",
     "question": "How did the same 120 parliaments come to support two different laws of representation?",
-    "sections": [
-      [
-        "Two demands on a representative’s time",
-        "Adding a seat gives each member fewer people to represent. It also adds a colleague to a chamber that must reach decisions together.\n\nRein Taagepera modelled the second demand by counting possible pairs of members. Balancing the two demands led to a cube-root relationship. On that rule, a country with eight times the population would have twice as many seats.\n\nA later argument counted each member’s direct contacts with colleagues. That gave a square-root rule. A country would need only four times the population to have twice as many seats. The distinction matters most for large countries."
-      ],
-      [
-        "The same 120 chambers, counted three ways",
-        "I returned to the 120 assemblies in Taagepera’s 1972 table. I kept every seat count fixed. I changed only whom I counted as the population represented.\n\nTaagepera’s “active population” combined total population, the working-age share and literacy. With that definition, the fitted exponent was 0.332, almost exactly one third.\n\nUsing total population gave 0.459. Counting adults aged 18 or over gave 0.462. With adults as the denominator, the square-root rule predicted held-out countries about as well as a model that estimated the exponent from the data.\n\nThe historical support for a particular rule therefore depends on whom we count. Both results came from the same chambers."
-      ],
-      [
-        "Counting adults and measuring literacy separately",
-        "Multiplying adult population by literacy gives the two factors equal weight. Doubling either one doubles the product. I fitted them separately to test that assumption.\n\nIn the mid-1960s, countries with 10% more adults at a given literacy rate had about 4.3% more seats on the fitted line. At a given adult population, a 10% relative increase in literacy corresponded to about 1.5% more seats. Literacy carried less weight in the historical fit.\n\nThese figures describe differences among countries. They say nothing about an individual citizen’s entitlement to representation."
-      ],
-      [
-        "Does the rule travel to today’s parliaments?",
-        "I compared 189 functioning lower or single chambers using Inter-Parliamentary Union records and United Nations estimates of the adult population. To test prediction, I left out one country, fitted the model on the rest and predicted the omitted chamber. I repeated this for each country.\n\nUsing 2023 adult populations gave an exponent of 0.379, with a robust standard error of 0.015. A country with twice as many adults had about 30% more seats on the fitted line. Imposing the square-root rule gave poorer predictions."
-      ],
-      [
-        "Why the modern literacy estimate is uncertain",
-        "Measured literacy rates were available for 128 countries. Assigning a rate of 99% to 36 additional high-income countries brought the sample to 164.\n\nThe fitted literacy exponent was 0.160, close to the historical estimate. Its standard error was 0.127. Many countries were close to universal literacy, leaving little variation from which to estimate its effect. Adding literacy did not improve prediction in this sample.\n\nI also examined change within 107 countries. For each, I calculated how far its 1965 literacy rate was from 100%. Using that gap produced a similar coefficient. The gap measures room for improvement. It does not tell us how much literacy actually rose."
-      ],
-      [
-        "Where India started",
-        "I left India out when estimating its benchmarks. The historical model using both adult population and literacy gave 483 seats for India in 1965. The Lok Sabha had 503. Using adult population alone gave 782.\n\nThose estimates tell different stories. On the first, India started close to its international benchmark. On the second, its chamber already looked small. Seat allocation remained largely fixed after 1976 while the adult population continued to grow. By 2026 there were 543 elected members."
-      ],
-      [
-        "How to read the 2027 benchmark",
-        "On a 2011 census basis, the model gives 888 seats. That calculation combines the census population total, the UN estimate of the adult share and UNESCO’s adult literacy figure.\n\nFor 2027, I used the UN projection of 1.073 billion adults and held literacy at its 2024 value of 78.2%. The model gives a median of 1,025 seats, roughly 1.05 million adults per member.\n\nTwo ranges answer different questions. How precisely can we estimate that median? Its 95% confidence interval runs from 857 to 1,226 seats.\n\nHow much might an individual chamber of India’s scale differ from the median? The paper’s illustrative 95% prediction range runs from about 450 to 2,300 seats. The observed 543 falls inside it."
-      ],
-      [
-        "What the comparison can settle",
-        "India has moved away from its own earlier position relative to the countries in the study. That is a more specific finding than saying that its parliament has too few seats.\n\nChoosing a chamber size asks more of us. How closely should members know their constituencies? How should smaller regions be heard? An international benchmark gives citizens a point of comparison. The answers to those questions require a political judgement."
-      ]
-    ],
-    "source": "Source: the December 2026 manuscript. The essay uses its historical reconstructions, cross-validation results and India scenarios.",
+    "sections": [],
+    "source": "Source: the December 2026 manuscript. The essay follows its theoretical model (Propositions 1–2), the results on the 1972 table, the 2023 IPU record and the 1950–2023 series, and the Lok Sabha case study. Figures and tables are reproduced from the manuscript.",
     "links": [
       [
         "Read the full paper (PDF)",

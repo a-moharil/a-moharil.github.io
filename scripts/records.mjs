@@ -72,3 +72,14 @@ console.log(
     Object.keys(pages).length +
     " section routes.",
 );
+const domains = JSON.parse(fs.readFileSync("src/content/domains.json", "utf8"));
+assert.equal(new Set(domains.map((d) => d.id)).size, domains.length, "duplicate domain ids");
+for (const d of domains) {
+  assert.match(d.id, /^[a-z0-9-]+$/);
+  for (const f of ["name", "short", "question", "body"]) assert.ok(d[f], d.id + ": " + f);
+  assert.ok(d.works.length, d.id + ": no works");
+  for (const s of d.works) assert.ok(ids.has(s), d.id + ": unknown work " + s);
+}
+for (const w of works)
+  assert.ok(domains.some((d) => d.works.includes(w.slug)), w.slug + ": in no domain");
+console.log("Validated " + domains.length + " research domains.");

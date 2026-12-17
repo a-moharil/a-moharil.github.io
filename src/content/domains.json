@@ -1,0 +1,83 @@
+[
+  {
+    "id": "geometry",
+    "name": "Geometry of neural networks",
+    "short": "Geometry",
+    "question": "What does a trained network look like as a mathematical object, and which of its descriptions are the same function?",
+    "body": "A trained network is a set of weight arrays, and many different arrays compute the same function: permuting hidden units or rescaling between layers changes the parameters without changing the predictions. This work asks what structure in the weights survives those symmetries. It cuts weight matrices at several scales, follows how routes through a network carry flow, and builds instruments for inspecting one fitted network at a checkpoint.",
+    "methods": ["Weight-space symmetries", "Multi-scale decomposition", "Path measures", "Graph representations of networks"],
+    "works": ["weight-spaces", "scale-diagnostics", "path-flow", "network-symmetries", "temporal-geometry", "optimiser-observers", "pathflow-studio"]
+  },
+  {
+    "id": "dynamics",
+    "name": "Dynamics and trajectories",
+    "short": "Dynamics",
+    "question": "What can be learned from how a system moves, rather than from where it ends up?",
+    "body": "A single state is a snapshot; a trajectory shows the forces acting on it. This domain covers two kinds of motion. One is a network’s path through training, where the checkpoints in sequence may carry information that no single checkpoint does. The other is physical motion: charged particles whose future positions, hidden charges and continued paths neural networks were trained to predict.",
+    "methods": ["Sequence models (GRU, LSTM)", "Graph neural networks", "Hyperbolic embeddings", "Encoder–decoder forecasting"],
+    "works": ["temporal-geometry", "optimiser-observers", "particle-dynamics"]
+  },
+  {
+    "id": "representation",
+    "name": "Representation learning",
+    "short": "Representation",
+    "question": "What should a learned representation make easy to see?",
+    "body": "A representation is useful when the comparison that matters becomes a simple one: same character or not, typical image or anomaly, one word sense or another. These works design the representation around that comparison, with Siamese networks for one-shot similarity, variational autoencoders for likelihood-based anomaly detection, contextual embeddings for word senses, and pre-trained representations reused across modalities.",
+    "methods": ["Metric learning", "Variational autoencoders", "Contextual embeddings", "Transfer across modalities"],
+    "works": ["one-shot-omniglot", "vae-anomaly-detection", "biomedical-ambiguity", "automl", "weight-spaces"]
+  },
+  {
+    "id": "language",
+    "name": "Language and meaning",
+    "short": "Language",
+    "question": "How can a reader tell when the same word means different things in the same field?",
+    "body": "Within a specialised domain, a term can carry several legitimate meanings that an expert resolves without noticing and an outsider cannot. Labelled sense inventories are costly and closed. This work recovers the senses of a term from the contexts it occurs in, first in biomedical text and then in software engineering, where it led to a toolkit for inspecting the contexts of ambiguous nouns in requirements.",
+    "methods": ["BERT and fastText embeddings", "Clustering", "Word-sense disambiguation"],
+    "works": ["biomedical-ambiguity", "ambiguity", "tabasco"]
+  },
+  {
+    "id": "software",
+    "name": "Software engineering",
+    "short": "Software",
+    "question": "How do tools change the way people build and discuss software?",
+    "body": "Software is made by people working through tools: issue trackers, bots, requirements documents, research instruments. This work studies those tools empirically and builds new ones. It measures how a bot changed human commenting in Apache issue trackers, detects ambiguous terms in requirements, and releases open-source software for inspecting trained networks.",
+    "methods": ["Mining software repositories", "Regression discontinuity", "Requirements analysis", "Research software"],
+    "works": ["asfbot", "ambiguity", "tabasco", "pathflow-studio"]
+  },
+  {
+    "id": "automl",
+    "name": "Automated machine learning",
+    "short": "AutoML",
+    "question": "How can a search assemble a learning pipeline from components that are already trained?",
+    "body": "Automated machine learning treats the design of a model as a search problem. When a dataset combines several modalities, the search can draw on pre-trained models as building blocks instead of training every component from scratch. This domain covers that search and the synthesis of such pipelines.",
+    "methods": ["Pipeline synthesis", "Pre-trained models", "Multimodal data"],
+    "works": ["automl", "pipeline-thesis"]
+  },
+  {
+    "id": "inference",
+    "name": "Statistical inference",
+    "short": "Inference",
+    "question": "What do the data license us to conclude, and under which assumptions?",
+    "body": "A conclusion is only as strong as the design behind it. These works choose the design to fit the question: a regression discontinuity around a bot’s adoption date, a mixed model for repeated measurements in a randomised trial, competing population laws tested against historical parliaments, an entropy rule for classifying loan defaulters, and a likelihood bound used as an anomaly score.",
+    "methods": ["Regression discontinuity", "Linear mixed models", "Model comparison", "Information theory"],
+    "works": ["asfbot", "rct-cognitive-training", "national-assemblies", "entropy-classification", "vae-anomaly-detection"]
+  },
+  {
+    "id": "economics",
+    "name": "Economics and institutions",
+    "short": "Institutions",
+    "question": "How do economic and political institutions respond to scale and to change?",
+    "body": "Institutions settle how income, representation and security are shared. These essays model them from first principles: how much worker income automation displaces once demand is accounted for, how large a national assembly should grow with its population, and what institutions could support cooperation among neighbours with different security alignments.",
+    "methods": ["Equilibrium models", "Population laws", "Institutional design"],
+    "works": ["automation-demand", "national-assemblies", "continental-charter"]
+  },
+  {
+    "id": "foundations",
+    "name": "Foundations of reasoning",
+    "short": "Foundations",
+    "question": "What does a formal result say about the mind that understands it?",
+    "body": "Limitation theorems are often taken to show something about minds. This inquiry asks which additional premises that step requires, and what we learn, beyond the truth of a statement, when we understand a proof of it.",
+    "methods": ["Philosophy of mathematics", "Proof theory"],
+    "works": ["proof-and-understanding"]
+  }
+]

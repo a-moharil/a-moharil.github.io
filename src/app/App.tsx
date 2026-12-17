@@ -9,6 +9,7 @@ import { Opening } from "./components/Opening";
 import { PathEquation, SourceFigures } from "./components/SourceFigures";
 import pages from "../content/pages.json";
 import { EssayBody, essayBody, essayContents } from "./components/Essay";
+import { Domains, domainsOf } from "./components/Domains";
 
 import "./atlas.css";
 
@@ -247,6 +248,16 @@ function Record({ work: w }: { work: Work }) {
               </p>
             )}
           </div>
+          {domainsOf(w.slug).length > 0 && (
+            <div className="sources">
+              <h3>Research domains</h3>
+              {domainsOf(w.slug).map((d) => (
+                <a key={d.id} href={"/domains/#" + d.id}>
+                  {d.name}
+                </a>
+              ))}
+            </div>
+          )}
           {w.related.length > 0 && (
             <div className="sources">
               <h3>Related reading</h3>
@@ -332,9 +343,11 @@ export default function App() {
             />
             <section>
               <h2>Representations in practice</h2>
-              <WorkList items={works.filter((w) => w.domain === "methods" && !["automl", "asfbot"].includes(w.slug))} />
+              <WorkList items={works.filter((w) => w.domain === "methods" && w.status !== "Course report" && !["automl", "asfbot"].includes(w.slug))} />
             </section>
           </article>
+        ) : page === "domains" ? (
+          <Domains />
         ) : page === "works" || page === "writing" ? (
           <Archive writing={page === "writing"} />
         ) : ["cv", "about", "contact"].includes(page) ? (

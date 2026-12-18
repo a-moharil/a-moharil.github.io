@@ -75,9 +75,9 @@
     "id": "foundations",
     "name": "Foundations of reasoning",
     "short": "Foundations",
-    "question": "What does a formal result say about the mind that understands it?",
-    "body": "Limitation theorems are often taken to show something about minds. This inquiry asks which additional premises that step requires, and what we learn, beyond the truth of a statement, when we understand a proof of it.",
-    "methods": ["Philosophy of mathematics", "Proof theory"],
-    "works": ["proof-and-understanding"]
+    "question": "What must already be assumed before a question can be asked, and what follows when that assumption is examined?",
+    "body": "These essays examine what reasoning takes for granted. One asks which additional premises are needed to pass from a limitation theorem to a claim about minds, and what we learn, beyond the truth of a statement, when we understand a proof of it. The other follows a question about explanation from first principles, through determinism and chaos, measurement and scale, quantum states and relativistic causal structure, until the separable object itself becomes something to explain.",
+    "methods": ["Philosophy of mathematics", "Proof theory", "Foundations of physics"],
+    "works": ["proof-and-understanding", "seeking-the-road"]
   }
 ]

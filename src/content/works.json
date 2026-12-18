@@ -643,5 +643,29 @@
     ],
     "source": "Moharil, Rongen, Mundichipparakkal, van Neerven, Gijsbers and Geven (Group 27), Assignment 6 for the TU/e MSc course 2AMS10. The essay follows the statistical analysis plan (§I), the results and conclusion (§§II–III), and the appendix tables, residual plots, mean plots and SAS code (§IV). Tables and figures are reproduced from the report; a SAS account path is removed from the hosted copy.",
     "maturity": "MSc coursework, TU/e"
+  },
+  {
+    "slug": "seeking-the-road",
+    "domain": "writing",
+    "label": "Seeking for the road",
+    "title": "Seeking for the Road–An Inquiry from First Principles",
+    "year": "2026",
+    "status": "Philosophical inquiry",
+    "authors": "Ambarish Moharil",
+    "question": "If each answer is followed until it exposes its assumptions, where does a question about explanation lead?",
+    "sections": [],
+    "links": [
+      [
+        "Read the full draft (PDF)",
+        "/papers/seeking-the-road.pdf"
+      ]
+    ],
+    "related": [
+      "proof-and-understanding"
+    ],
+    "source": "Source: the author’s draft “Seeking for the Road–An Inquiry from First Principles”, marked “Draft for development and revision”. This web edition reproduces the draft’s argument in full, §§1–13 and its two appendices, with light copy-editing. The equations are transcribed from the draft.",
+    "maturity": "Draft for development and revision",
+    "essayTitle": "Seeking for the road",
+    "lead": "Begin with a question elementary enough to be asked before we know what kind of answer it needs, and follow each answer until it exposes its own assumptions. The path runs from explanation through chaos, measurement and scale to quantum states and emergent spacetime, and ends by making the object itself the thing to be explained."
   }
 ]

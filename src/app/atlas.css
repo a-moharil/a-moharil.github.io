@@ -825,6 +825,14 @@ p .brand-logo, a > .brand-logo:not(.brand-row img), figcaption .brand-logo {
 .essay-body li {
   margin: 0.35em 0;
 }
+.essay-body section ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.essay-body section ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
 .essay-body strong,
 .essay-body em {
   color: var(--ink);
@@ -887,6 +895,29 @@ p .brand-logo, a > .brand-logo:not(.brand-row img), figcaption .brand-logo {
   padding: 1rem 1.3rem 0.1rem;
   background: #f6f5fa;
   font-size: 0.95rem;
+}
+.essay-body .inquiry-q {
+  margin: 1.6rem 0;
+  padding: 0.1rem 0 0.1rem 1.2rem;
+  border-left: 3px solid var(--ink);
+  font-style: italic;
+}
+.essay-body .epigraph {
+  margin: 1.8rem 0;
+  padding: 0 1.3rem;
+  font-style: italic;
+}
+.essay-body .epigraph p {
+  margin: 0 0 0.5rem;
+}
+.essay-body .epigraph footer {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--reading-secondary);
+}
+.essay-body .references li {
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
 }
 .essay-body .paper-figure {
   margin: 2rem 0;

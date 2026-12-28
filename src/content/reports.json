@@ -1,0 +1,46 @@
+{
+  "claude-india-workforce": {
+    "pdf": "/papers/claude-india-workforce.pdf",
+    "pages": 14,
+    "size": "0.5 MB",
+    "label": "Claude AI Use and Workforce Resilience in India",
+    "facts": [
+      ["Published", "December 2026, version 1.1"],
+      ["Author", "Ambarish Moharil, Tilburg University"],
+      ["Data", "Anthropic Economic Index, Claude.ai country and subregion data (October 2026 vintage); Periodic Labour Force Survey, April–December 2025"],
+      ["Sample", "267,577 monthly transitions, 23 states and union territories, 181 state-month cells"]
+    ],
+    "note": "Independent research by the author on publicly released data. It is not a publication of Anthropic and is not affiliated with or endorsed by Anthropic.",
+    "supplementsIntro": "The executed analysis notebooks that produced the evidence tables of the report. Each is offered as the original Jupyter notebook, with its outputs, and as a PDF rendered from it, which can be read on this page.",
+    "supplements": [
+      {
+        "title": "Exploratory analysis of the Anthropic Economic Index for India",
+        "file": "ClaudeEconometricAnalysisEDA",
+        "summary": "“To systematically investigate the measurement semantics, classification hierarchies, geographical organisation, temporal structure, statistical properties and analytical compatibility of the Anthropic Economic Index for India.” Covers Indian national and state observations, April 2024 – October 2026, before any research question or model is specified.",
+        "meta": "85 text and 242 code cells, 40 figures",
+        "pdfPages": 159,
+        "pdfSize": "9.0 MB",
+        "ipynbSize": "16.9 MB"
+      },
+      {
+        "title": "Claude use, vocational training and employment transitions: Stages I–IX",
+        "file": "India_Workforce_EDA_Local_9x1_stages",
+        "summary": "Links PLFS records across consecutive months and assigns each pair the previous month’s regional Claude shares. Stage I builds and audits the data; Stages II–IX cover the stochastic structure of transitions, variance components, conditional transition models, training, earnings preservation, the integrated analysis, robustness, and work-oriented use with collaboration.",
+        "meta": "64 text and 338 code cells, 73 figures",
+        "pdfPages": 530,
+        "pdfSize": "10.2 MB",
+        "ipynbSize": "15.0 MB"
+      },
+      {
+        "title": "Stage X: purpose and mode of use in one model",
+        "file": "stage10_purpose_mode",
+        "summary": "“Purpose is the work-related share of conversations. Mode is the automation share, which enters the model as the collaboration balance.” Produces the joint model of the main text: the distinctness of the two measures, the main comparison, alternative averages, usage volume, future exposure, state exclusions and the training result.",
+        "meta": "13 text and 20 code cells; reads the saved Stage IX models",
+        "pdfPages": 18,
+        "pdfSize": "0.3 MB",
+        "ipynbSize": "0.1 MB"
+      }
+    ],
+    "bibtex": "@techreport{moharil2026claudeindia,\n  author      = {Moharil, Ambarish},\n  title       = {Claude {AI} Use and Workforce Resilience in {India}: An Early Baseline for Employment and Earnings},\n  institution = {Tilburg School of Humanities and Digital Sciences, Tilburg University},\n  type        = {Working paper},\n  note        = {Version 1.1},\n  year        = {2026},\n  url         = {https://a-moharil.github.io/work/claude-india-workforce/}\n}"
+  }
+}

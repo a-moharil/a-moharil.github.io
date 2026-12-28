@@ -83,3 +83,12 @@ for (const d of domains) {
 for (const w of works)
   assert.ok(domains.some((d) => d.works.includes(w.slug)), w.slug + ": in no domain");
 console.log("Validated " + domains.length + " research domains.");
+const reports = JSON.parse(fs.readFileSync("src/content/reports.json", "utf8"));
+for (const [slug, r] of Object.entries(reports)) {
+  assert.ok(ids.has(slug), "reports.json: unknown work " + slug);
+  assert.ok(fs.existsSync("dist" + r.pdf), slug + ": missing " + r.pdf);
+  for (const s of r.supplements)
+    for (const ext of [".pdf", ".ipynb"])
+      assert.ok(fs.existsSync("dist/code/" + slug + "/" + s.file + ext), slug + ": missing " + s.file + ext);
+}
+console.log("Validated " + Object.keys(reports).length + " report with supplementary files.");

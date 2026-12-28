@@ -10,6 +10,7 @@ import { PathEquation, SourceFigures } from "./components/SourceFigures";
 import pages from "../content/pages.json";
 import { EssayBody, essayBody, essayContents } from "./components/Essay";
 import { Domains, domainsOf } from "./components/Domains";
+import { ReportActions, ReportSupplements, reportOf } from "./components/Report";
 
 import "./atlas.css";
 
@@ -185,6 +186,9 @@ function Record({ work: w }: { work: Work }) {
   const contents: [string, string][] = body
     ? essayContents(body)
     : w.sections.map(([t], i) => ["part-" + i, t.split(" · ")[0]]);
+  const report = reportOf(w.slug);
+  if (report)
+    contents.push(["supplementary", "Supplementary code material"], ["cite", "Cite this report"]);
   return (
     <article className="record">
       <a
@@ -202,6 +206,7 @@ function Record({ work: w }: { work: Work }) {
       <p className="byline">
         {w.authors} · {w.maturity}
       </p>
+      {report && <ReportActions report={report} />}
       <div className="reader">
         <aside>
           <small>{w.domain === "writing" ? "In this essay" : "In this record"}</small>
@@ -215,6 +220,7 @@ function Record({ work: w }: { work: Work }) {
         <div>
           {!w.essayTitle && <h2 className="question">{w.question}</h2>}
           {body && <EssayBody html={body} />}
+          {report && <ReportSupplements slug={w.slug} report={report} />}
           {!body && w.sections.map(([t, p], i) => (
             <div className="passage" key={t} id={"part-" + i}>
               {w.essayTitle ? <h2 className="essay-section-title">{t}</h2> : <h3>{t}</h3>}
@@ -327,8 +333,8 @@ export default function App() {
             <Programme />
             <section>
               <h2>Statistical analysis and economic modelling</h2>
-              <p className="measure">Three questions about institutions call for different methods. A model of labour displacement traces an economic mechanism. The ASFBot study tests for a change in human commenting after a bot arrives. The assembly study compares competing population laws against historical and contemporary chambers.</p>
-              <WorkList items={["automation-demand", "asfbot", "national-assemblies"].map(id => works.find(w => w.slug === id)!)} />
+              <p className="measure">Four questions about institutions call for different methods. The India study links regional Claude.ai use to worker transitions in a national labour force survey. A model of labour displacement traces an economic mechanism. The ASFBot study tests for a change in human commenting after a bot arrives. The assembly study compares competing population laws against historical and contemporary chambers.</p>
+              <WorkList items={["claude-india-workforce", "automation-demand", "asfbot", "national-assemblies"].map(id => works.find(w => w.slug === id)!)} />
             </section>
             <h2>Instruments and open questions</h2>
             <WorkList

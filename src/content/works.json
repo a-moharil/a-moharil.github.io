@@ -398,6 +398,43 @@
     "maturity": "Ongoing research"
   },
   {
+    "slug": "claude-india-workforce",
+    "domain": "writing",
+    "label": "Claude use and India’s workforce",
+    "title": "Claude AI Use and Workforce Resilience in India: An Early Baseline for Employment and Earnings",
+    "year": "2026",
+    "status": "Working paper",
+    "authors": "Ambarish Moharil",
+    "question": "When AI use in a state becomes more automated, or more work-related, do workers’ chances of finding work, staying in salaried work and keeping their earnings change?",
+    "sections": [],
+    "links": [
+      [
+        "Full report (PDF) · version 1.1",
+        "/papers/claude-india-workforce.pdf"
+      ],
+      [
+        "Anthropic Economic Index",
+        "https://www.anthropic.com/economic-index"
+      ],
+      [
+        "Anthropic Economic Index report, January 2026",
+        "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report"
+      ],
+      [
+        "Periodic Labour Force Survey, monthly unit-level data, catalogue 291",
+        "https://microdata.gov.in/NADA/index.php/catalog/291"
+      ]
+    ],
+    "related": [
+      "automation-demand",
+      "national-assemblies"
+    ],
+    "source": "Source: the author’s working paper, version 1.1, Tilburg School of Humanities and Digital Sciences, Tilburg University. This web edition reproduces the report in full and in its own words: Sections I–VIII, the statement on the use of AI and Appendices A–L. Figures are reproduced from the report; equations and tables are transcribed from it. The executed notebooks behind the evidence tables are provided as supplementary code material.",
+    "maturity": "Working paper, version 1.1",
+    "essayTitle": "Claude AI Use and Workforce Resilience in India: An Early Baseline for Employment and Earnings",
+    "lead": "Generative artificial intelligence (AI) is spreading rapidly, yet its consequences for workers remain uncertain. We provide an early baseline for monitoring employment and earnings in India."
+  },
+  {
     "slug": "automation-demand",
     "domain": "writing",
     "label": "Automation and demand",

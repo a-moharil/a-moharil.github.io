@@ -67,9 +67,9 @@
     "name": "Economics and institutions",
     "short": "Institutions",
     "question": "How do economic and political institutions respond to scale and to change?",
-    "body": "Institutions settle how income, representation and security are shared. These essays model them from first principles: how much worker income automation displaces once demand is accounted for, how large a national assembly should grow with its population, and what institutions could support cooperation among neighbours with different security alignments.",
-    "methods": ["Equilibrium models", "Population laws", "Institutional design"],
-    "works": ["automation-demand", "national-assemblies", "continental-charter"]
+    "body": "Institutions settle how income, representation and security are shared. These works measure and model them: whether more automated or more work-related AI use in Indian states accompanies changes in employment and earnings, how much worker income automation displaces once demand is accounted for, how large a national assembly should grow with its population, and what institutions could support cooperation among neighbours with different security alignments.",
+    "methods": ["Labour-market panels", "Equilibrium models", "Population laws", "Institutional design"],
+    "works": ["claude-india-workforce", "automation-demand", "national-assemblies", "continental-charter"]
   },
   {
     "id": "foundations",
